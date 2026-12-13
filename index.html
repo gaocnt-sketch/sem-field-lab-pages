@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>SEM Field Lab · 样品与磁场工作台</title><style>/* ============================================================================
+   Thermo Fisher Scientific — Design System Base CSS  v3.0
+   逆向自 thermofisher.com (KMD / Komodo)，经 3 场景 × 多轮递归验证
+   2026-12-01
+
+   用法：整段内联进页面的 style 标签，或通过 link 引入。
+   - 本文件只含「设计系统」：tokens / 排版 / 通用组件 / 响应式工具
+   - 页面级布局（hero、双栏、网格）请写在页面自己的 style 块里
+   - ⚠️ 页面自己的媒体查询必须放在所有 style 块的最末尾（见文件末注释）
+   - ⚠️ 本注释不得出现尖括号：内联进 HTML 时会被解析器误认为标签
+   ========================================================================== */
+
+/* ---------- 1. Design tokens ---------- */
+:root{
+  /* brand */
+  --tfs-red:#E71316;  --tfs-red-hover:#C40003;  --tfs-red-subtle:#FFF4F4;
+  --tfs-blue:#0071D0; --tfs-blue-hover:#005DAA; --tfs-blue-subtle:#F1F9FF;
+  /* neutral */
+  --tfs-text:#222222;          --tfs-text-strong:#1B1B1D;
+  --tfs-text-secondary:#54545C;--tfs-text-subtle:#70707A;
+  --tfs-text-disabled:#92929E;
+  --tfs-bg:#FFFFFF; --tfs-bg-alt:#F7F7F7; --tfs-bg-band:#F4F4F4;
+  --tfs-border:#DCDCDC; --tfs-border-light:#E5E5E5; --tfs-border-strong:#A5A5AE;
+  --tfs-dark:#1B1B1D; --tfs-dark-panel:#3C4A54;
+  /* status */
+  --tfs-success:#01891E; --tfs-warning:#8C5A00; --tfs-error:#E71316; --tfs-info:#0092F3;
+  /* type */
+  --tfs-font:HelveticaNeue,"Helvetica Neue",Roboto,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --tfs-font-light:"Helvetica Neue","Segoe UI Light","Segoe UI",Roboto,Arial,sans-serif;
+  /* space (8px 基准) */
+  --tfs-s1:2px; --tfs-s2:4px; --tfs-s3:8px; --tfs-s4:12px; --tfs-s5:16px;
+  --tfs-s6:24px; --tfs-s7:32px; --tfs-s8:40px; --tfs-s9:48px;
+  --tfs-s10:64px; --tfs-s11:80px; --tfs-s12:96px;
+  /* shape */
+  --tfs-radius:0; --tfs-shadow:none; --tfs-maxw:1440px; --tfs-gutter:32px;
+  /* 兼容旧模板变量名 */
+  --gutter:32px; --maxw:1440px;
+}
+
+/* ---------- 2. Reset & base ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:var(--tfs-font);
+  font-size:16px;line-height:26px;color:var(--tfs-text);
+  background:var(--tfs-bg);-webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--tfs-maxw);margin:0 auto;padding:0 var(--tfs-gutter)}
+
+/* ---------- 3. Typography ---------- */
+h1,.h1{
+  font-family:var(--tfs-font-light);
+  font-size:40px;line-height:50px;font-weight:200;
+  color:var(--tfs-text);margin-bottom:20px;
+}
+h2,.h2{
+  font-family:var(--tfs-font-light);
+  font-size:26px;line-height:33px;font-weight:300;
+  color:var(--tfs-text);margin-bottom:20px;
+}
+h3,.h3{font-size:18px;line-height:23px;font-weight:500;color:var(--tfs-text);margin-bottom:12px}
+h4,.h4{font-size:16px;line-height:22px;font-weight:700;color:var(--tfs-text);margin-bottom:8px}
+p{color:var(--tfs-text-secondary);margin-bottom:16px}
+.lede p,p.lede{color:var(--tfs-text);font-size:16px;line-height:26px;margin-bottom:26px}   /* 两种结构都兼容 */
+strong,b{color:var(--tfs-text);font-weight:700}
+a.link{color:var(--tfs-blue)}
+a.link:hover{color:var(--tfs-blue-hover);text-decoration:underline}
+.text-subtle{color:var(--tfs-text-subtle)}
+.eyebrow{
+  font-size:13px;line-height:20px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--tfs-red);margin-bottom:14px;
+}
+.eyebrow.on-dark{color:#fff}
+.prose{max-width:780px}
+.prose p{margin-bottom:26px}   /* 官网实测段间距 26px */
+.prose h2{margin-top:44px}
+.prose h3{margin-top:30px}
+.prose ul,.prose ol{margin:0 0 18px 22px;color:var(--tfs-text-secondary)}
+.prose li{margin-bottom:8px;padding-left:4px}
+.prose li::marker{color:var(--tfs-text-subtle)}
+
+/* ---------- 4. Buttons ---------- */
+.btn{
+  display:inline-block;height:40px;line-height:40px;padding:0 28px;
+  font-family:var(--tfs-font);font-size:14px;font-weight:700;
+  border-radius:0;border:1px solid transparent;text-align:center;
+  white-space:nowrap;cursor:pointer;transition:background-color .15s,border-color .15s;
+}
+.btn-primary{background:var(--tfs-red);color:#fff;border-color:var(--tfs-red)}
+.btn-primary:hover{background:var(--tfs-red-hover);border-color:var(--tfs-red-hover);color:#fff}
+.btn-outline{background:#fff;color:var(--tfs-blue);border-color:var(--tfs-border-strong)}
+.btn-outline:hover{border-color:var(--tfs-blue-hover);color:var(--tfs-blue-hover)}
+.btn-secondary{background:var(--tfs-text);color:#fff;border-color:var(--tfs-text)}
+.btn-secondary:hover{background:#000;border-color:#000;color:#fff}
+.btn-sm{height:34px;line-height:32px;padding:0 16px;font-size:13px}
+.btn-block{display:block;width:100%;padding:0}
+
+/* ---------- 5. Form controls ---------- */
+.field{margin-bottom:18px}
+.field label,.label{
+  display:block;font-size:14px;line-height:20px;font-weight:500;
+  color:var(--tfs-text);margin-bottom:6px;
+}
+.field .req{color:var(--tfs-red);margin-left:2px}
+.input,.field input[type=text],.field input[type=email],.field input[type=tel],
+.field input[type=password],.field input[type=search],.field input[type=number],.field input[type=date]{
+  width:100%;height:44px;padding:0 14px;
+  font-family:var(--tfs-font);font-size:14px;color:var(--tfs-text);
+  background:#fff;border:1px solid var(--tfs-border);border-radius:0;
+  transition:border-color .15s,box-shadow .15s;
+}
+.input::placeholder,.field input::placeholder{color:var(--tfs-text-subtle)}
+.input:hover,.field input:hover{border-color:var(--tfs-border-strong)}
+.input:focus,.field input:focus{
+  outline:none;border-color:var(--tfs-blue);
+  box-shadow:0 0 0 1px var(--tfs-blue);
+}
+.field textarea,.textarea{
+  width:100%;min-height:96px;padding:11px 14px;
+  font-family:var(--tfs-font);font-size:14px;line-height:22px;color:var(--tfs-text);
+  background:#fff;border:1px solid var(--tfs-border);border-radius:0;
+  resize:vertical;
+}
+.field textarea::placeholder,.textarea::placeholder{color:var(--tfs-text-subtle)}
+.field textarea:focus,.textarea:focus{outline:none;border-color:var(--tfs-blue);box-shadow:0 0 0 1px var(--tfs-blue)}
+.field select,.select{
+  width:100%;height:44px;padding:0 38px 0 14px;
+  font-family:var(--tfs-font);font-size:14px;color:var(--tfs-text);
+  background-color:#fff;border:1px solid var(--tfs-border);border-radius:0;
+  appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2354545C'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+}
+.field select:focus,.select:focus{outline:none;border-color:var(--tfs-blue);box-shadow:0 0 0 1px var(--tfs-blue)}
+.field .hint{font-size:12px;line-height:18px;color:var(--tfs-text-subtle);margin-top:6px}
+.field.error .input,.field.error input{border-color:var(--tfs-red);box-shadow:0 0 0 1px var(--tfs-red)}
+.field .err-msg{font-size:12px;line-height:18px;color:var(--tfs-red);margin-top:6px}
+
+/* checkbox / radio */
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px;
+  color:var(--tfs-text-secondary);cursor:pointer;margin-bottom:14px}
+.check input[type=checkbox],.check input[type=radio]{
+  appearance:none;flex-shrink:0;width:18px;height:18px;margin-top:1px;
+  border:1px solid var(--tfs-border-strong);background:#fff;border-radius:0;cursor:pointer;
+  position:relative;transition:background-color .15s,border-color .15s;
+}
+.check input[type=radio]{border-radius:50%}
+.check input:checked{background:var(--tfs-blue);border-color:var(--tfs-blue)}
+.check input[type=checkbox]:checked::after{
+  content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);
+}
+.check input[type=radio]:checked::after{
+  content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;
+  background:#fff;border-radius:50%;
+}
+.check input:focus-visible{outline:2px solid var(--tfs-blue);outline-offset:2px}
+
+/* ---------- 6. Table ---------- */
+.table{width:100%;border-collapse:collapse;font-size:15px;border:1px solid var(--tfs-border)}
+.table thead th{
+  background:var(--tfs-bg-band);
+  font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--tfs-text-subtle);text-align:left;
+  padding:12px 14px;border-bottom:1px solid var(--tfs-border);white-space:nowrap;
+}
+.table tbody td{
+  padding:13px 14px;border-bottom:1px solid var(--tfs-border-light);
+  color:var(--tfs-text-secondary);vertical-align:top;
+}
+.table tbody tr:last-child td{border-bottom:0}
+.table tbody td:first-child{color:var(--tfs-text);font-weight:700}
+.table tbody tr:hover{background:var(--tfs-bg-alt)}
+.table .n{text-align:right;font-variant-numeric:tabular-nums}
+.table .win{color:var(--tfs-red);font-weight:700}
+.table-cap{font-size:13px;line-height:20px;color:var(--tfs-text-subtle);margin-top:10px}
+.table.plain{border:0}
+.table.plain thead th{background:transparent;border-bottom:1px solid var(--tfs-border);padding-left:0}
+.table.plain tbody td{padding-left:0}
+
+/* ---------- 7. Badge ---------- */
+.badge{
+  display:inline-block;font-size:12px;font-weight:700;line-height:20px;
+  padding:0 8px;border:1px solid;white-space:nowrap;
+}
+.badge-high{color:#01891E;border-color:#9FD3A8;background:#F1FAF3}
+.badge-mid{color:#8C5A00;border-color:#E0C08A;background:#FDF8EF}
+.badge-low{color:var(--tfs-text-subtle);border-color:var(--tfs-border);background:#fff}
+.badge-red{color:var(--tfs-red);border-color:#F3B4B5;background:var(--tfs-red-subtle)}
+.badge-blue{color:var(--tfs-blue);border-color:#A8CFEF;background:var(--tfs-blue-subtle)}
+.badge-solid{background:var(--tfs-text);color:#fff;border-color:var(--tfs-text)}
+
+/* ---------- 8. Callout / Quote / Figure ---------- */
+.callout{border-left:3px solid var(--tfs-red);background:var(--tfs-bg-band);padding:18px 22px;margin:26px 0}
+.callout .t{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--tfs-red);margin-bottom:8px}
+.callout p:last-child{margin-bottom:0;color:var(--tfs-text)}
+.callout.neutral{border-left-color:var(--tfs-text-subtle)}
+.callout.neutral .t{color:var(--tfs-text-subtle)}
+.callout.blue{border-left-color:var(--tfs-blue)}
+.callout.blue .t{color:var(--tfs-blue)}
+
+blockquote{border-left:3px solid var(--tfs-border-strong);padding:4px 0 4px 20px;margin:26px 0;
+  font-size:18px;line-height:30px;color:var(--tfs-text);font-style:italic}
+blockquote cite{display:block;font-size:13px;line-height:20px;font-style:normal;
+  color:var(--tfs-text-subtle);margin-top:10px}
+
+figure{margin:30px 0}
+figure img,figure .ph{width:100%;background:#E9E9E9}
+figure .ph{aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;
+  color:var(--tfs-text-subtle);font-size:13px}
+figcaption{font-size:13px;line-height:20px;color:var(--tfs-text-subtle);margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--tfs-border-light)}
+figcaption b{color:var(--tfs-text-secondary);font-weight:700}
+
+/* ---------- 9. KPI / Stat ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--tfs-border);border:1px solid var(--tfs-border)}
+.kpi{background:#fff;padding:24px}
+.kpi .lab{font-size:13px;line-height:18px;font-weight:700;letter-spacing:.5px;
+  text-transform:uppercase;color:var(--tfs-text-subtle);margin-bottom:10px}
+.kpi .num{font-family:var(--tfs-font-light);font-size:44px;line-height:48px;
+  font-weight:200;color:var(--tfs-text);letter-spacing:-.5px}
+.kpi .num small{font-size:18px;line-height:1;font-weight:400;color:var(--tfs-text-secondary);
+  margin-left:4px;vertical-align:baseline}
+.kpi .delta{font-size:13px;line-height:18px;margin-top:8px;color:var(--tfs-text-secondary)}
+.kpi .delta .up{color:var(--tfs-red);font-weight:700}
+.kpi .delta .down{color:var(--tfs-success);font-weight:700}
+.kpi .delta .flat{color:var(--tfs-text-subtle)}
+
+/* ---------- 10. Bar chart (纯 CSS，无依赖) ---------- */
+.chart{border:1px solid var(--tfs-border);padding:28px 24px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 56px;gap:16px;align-items:center;margin-bottom:14px}
+.bar-row:last-of-type{margin-bottom:0}
+.bar-row .k{font-size:14px;line-height:20px;color:var(--tfs-text);text-align:right}
+.bar-row .track{height:24px;background:var(--tfs-bg-band)}
+.bar-row .fill{height:100%;background:var(--tfs-blue)}
+.bar-row .fill.alt{background:#9DB0EA}
+.bar-row .v{font-size:14px;font-weight:700;color:var(--tfs-text);text-align:right;
+  font-variant-numeric:tabular-nums}
+.chart .legend{display:flex;gap:24px;margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--tfs-border-light);font-size:13px;color:var(--tfs-text-secondary)}
+.chart .legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:middle}
+
+/* ---------- 11. TOC ---------- */
+.toc{position:sticky;top:24px;font-size:14px}
+.toc .h{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--tfs-text-subtle);margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px solid var(--tfs-border)}
+.toc ul{list-style:none}
+.toc li{margin-bottom:2px}
+.toc a{display:block;padding:7px 10px;color:var(--tfs-text-secondary);line-height:20px;
+  border-left:2px solid transparent}
+.toc a:hover{color:var(--tfs-blue);background:var(--tfs-bg-band)}
+.toc a.on{color:var(--tfs-text);font-weight:700;border-left-color:var(--tfs-red);background:var(--tfs-bg-band)}
+.toc .sub a{font-size:13px;padding-left:22px}
+.toc .foot{margin-top:20px;padding-top:18px;border-top:1px solid var(--tfs-border)}
+/* ⚠️ .toc a (0,1,1) 会覆盖 .btn-primary (0,1,0) 的文字色。TOC 内放按钮时用
+   .toc .foot .btn-primary{color:#fff} 显式提权 */
+
+/* ---------- 12. Chips / Toolbar ---------- */
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.chip{height:34px;line-height:32px;padding:0 14px;font-size:13px;
+  font-family:var(--tfs-font);border:1px solid var(--tfs-border);
+  background:#fff;color:var(--tfs-text-secondary);cursor:pointer}
+.chip:hover{border-color:var(--tfs-border-strong);color:var(--tfs-text)}
+.chip.on{background:var(--tfs-text);color:#fff;border-color:var(--tfs-text)}
+.toolbar .sp{flex:1}
+
+/* ---------- 13. Refs ---------- */
+.refs{list-style:none;counter-reset:r;margin-top:12px}
+.refs li{counter-increment:r;font-size:14px;line-height:22px;color:var(--tfs-text-secondary);
+  margin-bottom:10px;padding-left:26px;position:relative}
+.refs li::before{content:counter(r);position:absolute;left:0;top:0;font-size:12px;
+  font-weight:700;color:var(--tfs-text-subtle)}
+
+/* ---------- 14. Header（两种变体） ---------- */
+.site-header{background:#fff;border-bottom:1px solid var(--tfs-border-light)}
+.header-inner{max-width:var(--tfs-maxw);margin:0 auto;padding:0 var(--tfs-gutter);
+  height:72px;display:flex;align-items:center;gap:20px}
+.burger{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border:0;background:none;cursor:pointer;flex-shrink:0}
+.burger span{display:block;width:22px;height:2px;background:var(--tfs-text);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;
+  width:22px;height:2px;background:var(--tfs-text)}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+.logo{width:118px;height:56px;background:var(--tfs-red);color:#fff;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  font-size:15px;line-height:16px;font-weight:700;letter-spacing:.2px;flex-shrink:0}
+.logo em{font-style:normal;font-size:10px;font-weight:400;letter-spacing:1.2px;margin-top:2px}
+
+/* 变体 A（默认，推荐）：仅菜单 icon + logo —— 内部/个人/客户交付页面用 */
+/* 用法：header 元素加 class="site-header header--compact" */
+
+/* 变体 B：含搜索与账号入口 —— 仅在刻意模拟电商官网时使用 */
+.header--full .search{display:flex;height:48px;flex:1;max-width:520px;position:relative}
+.header--full .header-links{display:flex;align-items:center;gap:28px;margin-left:auto;
+  font-size:15px;white-space:nowrap}
+
+/* ---------- 15. Breadcrumb / Announce / Footer ---------- */
+.crumbbar{background:var(--tfs-bg-alt)}
+.crumb{font-size:12px;line-height:26px;padding:16px 16px 0;
+  color:var(--tfs-text-secondary);max-width:var(--tfs-maxw);margin:0 auto}
+.crumb a{color:var(--tfs-blue)}
+.crumb a:hover{text-decoration:underline}
+.crumb .sep{color:var(--tfs-border-strong);margin:0 8px}
+
+.announce{background:var(--tfs-red);color:#fff;font-size:14px;line-height:30px;
+  text-align:center;height:30px;overflow:hidden}
+.announce a{color:#fff}
+.announce a:hover{text-decoration:underline}
+
+.site-footer{background:var(--tfs-bg-band);padding:40px 0}   /* 官网实测 pt 40px */
+.footer-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.footer-cols h4{font-size:14px;font-weight:700;margin-bottom:16px;color:var(--tfs-text)}
+.footer-cols ul{list-style:none}
+.footer-cols li{margin-bottom:2px}
+.footer-cols a{font-size:13px;line-height:24px;color:var(--tfs-text-secondary)}
+.footer-cols a:hover{color:var(--tfs-blue)}
+.legal{background:#fff;border-top:1px solid var(--tfs-border-light);padding:20px 0}
+.legal-inner{display:flex;align-items:flex-start;gap:24px;
+  max-width:var(--tfs-maxw);margin:0 auto;padding:0 var(--tfs-gutter)}
+.legal .logo-sm{width:90px;height:35px;background:var(--tfs-red);color:#fff;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  font-size:11px;font-weight:700;line-height:12px;flex-shrink:0}
+.legal .logo-sm em{font-style:normal;font-size:7px;letter-spacing:.8px;font-weight:400}
+.legal-links{font-size:11px;line-height:20px;color:var(--tfs-text-secondary);
+  display:flex;flex-wrap:wrap;gap:0 14px}
+.legal-links a:hover{color:var(--tfs-blue);text-decoration:underline}
+.legal-copy{font-size:11px;line-height:18px;color:var(--tfs-text-subtle);margin-top:4px}
+.region{margin-left:auto;font-size:12px;color:var(--tfs-text-secondary);white-space:nowrap}
+
+/* ---------- 16. Card grid（页面布局常用） ---------- */
+/* 官网实测：3 列卡片宽 435px、列间距 34px。用 32px 贴合 8px 栅格，视觉等效 */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+
+/* ---------- 17. Responsive (系统级) ---------- */
+@media (max-width:1100px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .footer-cols{grid-template-columns:repeat(3,1fr);gap:32px}
+  .toc{display:none}
+}
+@media (max-width:720px){
+  :root{--tfs-gutter:16px; --gutter:16px}
+  .announce{font-size:12px;line-height:26px;height:auto;padding:3px 12px}
+  .header-inner{height:60px;padding:0 16px;gap:14px}
+  .logo{width:100px;height:46px;font-size:12px;line-height:13px}
+  .logo em{font-size:8px;letter-spacing:.9px}
+  .crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  h1,.h1{font-size:27px;line-height:35px}
+  h2,.h2{font-size:21px;line-height:28px}
+  .kpis{grid-template-columns:1fr}
+  .kpi{padding:18px}
+  .kpi .num{font-size:36px;line-height:40px}
+  .bar-row{grid-template-columns:96px 1fr 40px;gap:10px}
+  .bar-row .k,.bar-row .v{font-size:12px}
+  .chart{padding:18px 14px}
+  .table{display:block;overflow-x:auto;white-space:nowrap;font-size:13px}
+  .table thead th{padding:10px 8px;font-size:11px}
+  .table tbody td{padding:10px 8px}
+  blockquote{font-size:16px;line-height:26px;padding-left:14px}
+  .site-footer{padding:32px 0}
+  .footer-cols{grid-template-columns:repeat(2,1fr);gap:24px}
+  .legal-inner{flex-wrap:wrap;gap:14px}
+  .region{margin-left:0}
+  .btn{height:38px;line-height:38px;padding:0 20px;font-size:13px}
+  .btn-block{padding:0}
+}
+
+/* ============================================================================
+   ⚠️ 页面自己的媒体查询必须追加在本文件之后 —— 即所有 style 块的最末尾。
+   原因：媒体查询不提高特异性。若其后还有同特异性的基础规则，响应式会被静默覆盖，
+   浏览器不报任何错。这是实测踩过的坑（场景A：360px 溢出 452px）。
+   ========================================================================== */
+</style><style>:root{--tfs-maxw:1660px;--tfs-gutter:28px;--app-bg:#f5f6f7}body{background:var(--app-bg)}[hidden]{display:none!important}button,input,select,textarea{font:inherit}button:focus-visible,a:focus-visible{outline:2px solid var(--tfs-blue);outline-offset:3px}.app-header{height:88px;background:#fff;border-bottom:1px solid var(--tfs-border);display:flex;align-items:center;gap:26px;padding:0 28px}.brand-block{background:var(--tfs-red);width:218px;align-self:stretch;display:flex;align-items:center;justify-content:center;flex-shrink:0}.brand-logo{width:204px;height:auto}.app-identity{display:flex;flex-direction:column;line-height:1.5;min-width:175px}.app-identity strong{font-size:20px;font-weight:500}.app-identity span{font-size:12px;color:var(--tfs-text-subtle)}.header-tools{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-left:auto}.save-state{font-size:11px;color:var(--tfs-text-subtle);max-width:180px}.plain-link{border:0;background:none;color:var(--tfs-blue);cursor:pointer;font-size:13px;line-height:1.5;padding:3px 0;text-align:left}.plain-link:hover{text-decoration:underline}.step-nav{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid var(--tfs-border);padding:0 max(28px,calc((100vw - 1600px)/2));position:sticky;top:0;z-index:10}.step-nav button{display:flex;align-items:center;gap:16px;padding:19px 26px 17px;border:0;border-bottom:3px solid transparent;background:none;text-align:left;cursor:pointer;color:var(--tfs-text-subtle);min-width:0}.step-nav button[aria-current=step]{border-bottom-color:var(--tfs-red);color:var(--tfs-text)}.step-nav b{font:300 28px/1 var(--tfs-font-light);color:inherit}.step-nav button[aria-current=step] b{color:var(--tfs-red)}.step-nav span{font-size:15px;font-weight:600}.step-nav small{display:block;font-size:11px;font-weight:400;color:var(--tfs-text-subtle);margin-top:1px}.app-main{max-width:1660px;padding:28px;margin:0 auto}.page-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:0 0 26px}.page-heading h1{font-size:32px;line-height:42px;margin:0 0 7px}.page-heading .eyebrow{font-size:10px;margin:0 0 5px;line-height:16px}.page-heading .lede{font-size:14px;line-height:23px;margin:0;color:var(--tfs-text-secondary)}.profile-layout{display:grid;grid-template-columns:210px minmax(490px,1fr) 235px;gap:24px;align-items:start}.library{background:white;border:1px solid var(--tfs-border);position:sticky;top:109px;min-width:0}.library-heading{padding:17px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--tfs-border)}.library-heading h2{font-size:17px;line-height:23px;margin:0}.sample-button{display:block;width:100%;background:white;border:0;border-left:3px solid transparent;border-bottom:1px solid var(--tfs-border-light);padding:15px 12px;text-align:left;cursor:pointer;color:var(--tfs-text)}.sample-button.active{background:#f2f8fc;border-left-color:var(--tfs-blue)}.sample-button strong{font-size:13px;display:block;overflow-wrap:anywhere}.sample-button span{font-size:11px;line-height:17px;color:var(--tfs-text-subtle);display:block;margin-top:4px}.library-bottom{padding:15px}.library-bottom p{font-size:11px;line-height:19px;margin-bottom:8px}#profileForm{min-width:0}.form-section{background:#fff;border:1px solid var(--tfs-border);padding:25px 26px 18px;margin-bottom:20px;min-width:0}.form-section-heading{display:flex;gap:16px;margin-bottom:20px}.form-section-heading>span{font:300 22px/1.3 var(--tfs-font-light);color:var(--tfs-text-subtle)}.form-section-heading h2{font-size:22px;line-height:29px;margin:0 0 5px}.form-section-heading p{font-size:12px;line-height:20px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{min-width:0}.field label{font-size:13px}.field .input,.field input[type=number],.field input[type=text],.field input[type=date],.field select{height:42px;font-size:13px}.field textarea{font-size:13px;line-height:22px}.field .hint,.hint{font-size:11px;line-height:18px;color:var(--tfs-text-subtle);margin:6px 0 0}.sketch-row{display:flex;gap:20px;align-items:start;padding-top:5px}.sketch-row>div{flex:1;min-width:0}.sketch-row input{max-width:100%;font-size:12px}.sketch-row img{width:170px;max-height:160px;object-fit:contain;background:#f7f7f7;border:1px solid var(--tfs-border)}.axis-guide{padding:11px 14px;margin-bottom:17px;background:#f5f8fa;border-left:2px solid var(--tfs-blue);font-size:12px;line-height:21px;color:var(--tfs-text-secondary)}.assumption-panel{max-width:370px}.measurement{border-top:1px solid var(--tfs-border);padding:17px 0 7px}.measurement-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px}.measurement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}.measurement .field{margin-bottom:12px}.measurement .field label{font-size:11px}.measurement .input,.measurement .select{padding-left:9px;font-size:12px}.calibration-preview{padding:12px 0 0;margin-top:12px;border-top:1px solid var(--tfs-border-light);font-size:12px;color:var(--tfs-text-secondary);line-height:21px}.calibration-preview strong{font-weight:500}.form-actions{display:flex;gap:12px;justify-content:flex-end;padding:7px 0 24px}.readiness{position:sticky;top:109px;background:white;border:1px solid var(--tfs-border);padding:21px 18px}.readiness h2{font-size:20px;line-height:28px;margin-bottom:15px}.evidence-badge{display:inline-block;font-size:11px;line-height:18px;padding:4px 9px;border:1px solid #b5cedf;background:#f1f8fc;color:#21577d}.readiness ul{list-style:none;margin:15px 0;padding:0}.readiness li{font-size:12px;line-height:20px;margin:10px 0;padding-left:13px;position:relative;color:var(--tfs-text-secondary)}.readiness li:before{content:'·';position:absolute;left:0;color:var(--tfs-blue);font-weight:700}.readiness-note{border-top:1px solid var(--tfs-border);padding-top:15px}.readiness-note strong{font-size:12px;font-weight:500}.readiness-note p{font-size:11px;line-height:19px;margin:7px 0 0}.meta-small{font-size:10px;line-height:18px;color:var(--tfs-text-subtle);margin-top:17px;overflow-wrap:anywhere}.form-errors,.notice{border-left:3px solid var(--tfs-red);background:#fff5f5;padding:12px 16px;font-size:13px;line-height:22px;margin-bottom:18px}.form-errors p{margin:0}.scenario-toolbar{display:flex;align-items:center;gap:20px;background:#fff;border:1px solid var(--tfs-border);padding:13px 18px;flex-wrap:wrap}.label-inline{font-size:12px;color:var(--tfs-text-subtle);margin-right:10px}.energy-field{display:flex;align-items:center;gap:12px;margin:0}.energy-field label{margin:0;white-space:nowrap}.energy-field select{width:110px;height:35px}.scenario-state{font-size:12px;color:var(--tfs-text-subtle);margin-left:auto}.model-context{font-size:12px;line-height:21px;background:#edf3f6;color:#405c6f;border:1px solid #d8e3ea;border-top:0;padding:10px 16px}#engine{width:100%;border:0;display:block;background:#0b1117;min-height:700px}.progress-line{padding:12px 17px;color:var(--tfs-blue);background:#eef7ff;font-size:13px}.conclusion-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}.conclusion-report{background:white;border:1px solid var(--tfs-border);padding:29px 32px;min-width:0}.report-top{display:flex;justify-content:space-between;align-items:start;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--tfs-border)}.report-top h2{font-size:25px;line-height:34px;margin:0 0 8px;overflow-wrap:anywhere}.report-meta{font-size:11px;line-height:19px;color:var(--tfs-text-subtle)}.report-section{padding-top:24px}.report-section h3{font-size:17px;line-height:24px;margin-bottom:12px}.report-section p,.report-section li{font-size:13px;line-height:24px}.report-section p{margin-bottom:12px}.report-section ol,.report-section ul{padding-left:21px;color:var(--tfs-text-secondary)}.report-section li{margin-bottom:9px}.report-table{overflow-x:auto;border:1px solid var(--tfs-border-light)}.report-table table{width:100%;border-collapse:collapse;min-width:480px;font-size:12px}.report-table th{background:#f4f6f7;font-weight:500;text-align:left;color:var(--tfs-text-secondary);font-size:11px;line-height:18px}.report-table th,.report-table td{padding:10px 12px;border-bottom:1px solid var(--tfs-border-light);font-variant-numeric:tabular-nums;vertical-align:top}.report-table td:not(:first-child){font-family:Consolas,monospace}.report-table tr:last-child td{border-bottom:0}.report-scene{width:100%;height:auto;background:#0b141c;margin-top:16px}.report-image-caption{font-size:10px!important;line-height:18px!important;color:var(--tfs-text-subtle)}.feedback-panel{border:1px solid var(--tfs-border);background:white;padding:22px 19px;position:sticky;top:110px}.feedback-panel h2{font-size:21px;line-height:28px;margin-bottom:20px}.feedback-panel .field{margin-bottom:17px}.report-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.report-actions .btn{flex:1;padding:0 7px;font-size:11px;min-width:100px}.feedback-panel .hint{margin-top:15px}.empty-state{background:white;border:1px solid var(--tfs-border);padding:50px 36px;text-align:center}.empty-state h2{font-size:25px;margin-bottom:14px}.empty-state p{font-size:14px;max-width:680px;margin:0 auto 23px}.knowledge-section{margin-top:30px}.knowledge-heading{display:flex;align-items:center;justify-content:space-between;gap:24px}.knowledge-heading h2{font-size:26px;margin-bottom:5px}.knowledge-heading p{font-size:12px;margin-bottom:15px}.knowledge-heading .field{width:280px;margin:0 0 15px}.knowledge-record{display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px;border:1px solid var(--tfs-border);background:white;padding:18px 22px;margin-bottom:10px}.knowledge-record h3{font-size:14px;line-height:22px;margin:0 0 6px;overflow-wrap:anywhere}.knowledge-record p{font-size:11px;line-height:19px;margin:0}.knowledge-record .record-tags{font-size:10px;color:var(--tfs-blue);margin-top:5px}.app-footer{max-width:1660px;margin:6px auto 0;padding:20px 28px;border-top:1px solid var(--tfs-border);display:flex;justify-content:space-between;gap:15px;font-size:11px;color:var(--tfs-text-subtle)}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:12px 20px;border:1px solid #b4cbd9;background:#f2f8fc;color:#224f6c;font-size:13px;z-index:100;line-height:22px}.toast.error{border-color:#e3b1b1;background:#fff4f4;color:#973338}dialog{width:min(800px,94vw);max-height:90vh;padding:0;border:1px solid var(--tfs-border-strong);color:var(--tfs-text);margin:auto;background:white}dialog::backdrop{background:#14222eb0}.dialog-heading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--tfs-border);padding:21px 25px}.dialog-heading h2{font-size:25px;margin:0}.dialog-body{padding:24px 25px;font-size:14px;line-height:24px}.dialog-body h3{font-size:17px;margin-top:16px}.dialog-body p{font-size:13px;line-height:24px;margin-bottom:17px}.dialog-body a{color:var(--tfs-blue)}.dialog-body ol{padding-left:22px;font-size:12px;line-height:23px}.dialog-body li{margin-bottom:11px}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}input,select,textarea{max-width:100%}.delete-measurement{color:#985252}.quality-note{color:var(--tfs-text-subtle);font-size:11px;line-height:19px;margin-top:11px}
+.mobile-tools{display:none;position:relative}.mobile-tools summary{font-size:12px;cursor:pointer;color:var(--tfs-blue);white-space:nowrap}.mobile-tools>div{position:absolute;right:0;top:33px;background:white;width:170px;border:1px solid var(--tfs-border);z-index:30;padding:7px 14px}.mobile-tools button{display:block;width:100%;padding:9px 0}.page-heading>div{min-width:0}.page-heading .lede,.sample-button span,.report-meta{overflow-wrap:anywhere}
+@media(max-width:1270px){.app-header{padding:0 20px;gap:20px}.brand-block{width:195px}.brand-logo{width:185px}.header-tools{gap:9px}.save-state{display:none}.profile-layout{grid-template-columns:190px minmax(420px,1fr);gap:20px}.readiness{position:static;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.readiness ul{grid-row:1/5;grid-column:2}.readiness-note{max-width:100%}.readiness h2{margin-bottom:10px}.meta-small{margin-top:8px}.app-identity strong{font-size:18px}.header-tools .plain-link{font-size:12px}.conclusion-layout{grid-template-columns:minmax(0,1fr) 280px;gap:18px}.conclusion-report{padding:24px}}
+@media(max-width:1020px){.app-header{height:80px}.brand-block{width:176px}.brand-logo{width:172px}.header-tools>.plain-link{display:none}.app-main{padding:22px 20px}.step-nav{padding:0 14px}.step-nav button{padding-left:15px;padding-right:12px;gap:10px}.step-nav small{font-size:10px}.profile-layout{grid-template-columns:175px minmax(0,1fr);gap:16px}.readiness{grid-column:1/-1}.form-section{padding:22px 19px 15px}.page-heading h1{font-size:29px}.conclusion-layout{grid-template-columns:1fr}.feedback-panel{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 22px}.feedback-panel h2,.feedback-panel>.hint{grid-column:1/-1}.feedback-panel .report-actions{align-self:start}.app-footer{padding:18px 20px;flex-wrap:wrap}.header-tools .btn{padding:0 11px}.scenario-state{order:4;width:100%;margin-left:0}}
+@media(max-width:760px){.app-header{height:75px;gap:14px;padding:0 12px}.brand-block{width:150px}.brand-logo{width:148px}.app-identity{min-width:0;flex:1}.app-identity strong{font-size:16px}.app-identity span{font-size:10px}.header-tools{margin:0;gap:0}.header-tools .btn{display:none}.header-tools:after{content:'本地应用';font-size:10px;color:var(--tfs-text-subtle)}.step-nav{padding:0}.step-nav button{padding:12px 8px;gap:7px;justify-content:center;line-height:20px}.step-nav b{font-size:20px}.step-nav span{font-size:12px}.step-nav small{display:none}.app-main{padding:20px 12px}.page-heading{align-items:start;gap:12px;margin-bottom:20px}.page-heading h1{font-size:26px;line-height:35px}.page-heading .lede{font-size:12px;line-height:21px}.page-heading>.btn{font-size:11px;padding:0 10px;height:35px;line-height:33px;max-width:150px}.page-heading .eyebrow{font-size:9px}.profile-layout{display:flex;flex-direction:column;gap:16px}.library{position:static;width:100%}.library-heading{padding:12px 14px}.library-heading h2{font-size:18px}#sampleList{display:flex;overflow-x:auto;max-width:100%}.sample-button{min-width:170px;max-width:220px;border-bottom:0;border-right:1px solid var(--tfs-border-light);padding:12px}.library-bottom{padding:8px 14px;border-top:1px solid var(--tfs-border-light);display:flex;align-items:center;gap:13px}.library-bottom p{font-size:10px;margin:0;line-height:17px;flex:1}.library-bottom .plain-link{font-size:11px;white-space:nowrap}.form-section{padding:19px 16px 12px;margin-bottom:16px;width:100%}#profileForm{width:100%}.form-section-heading{gap:12px;margin-bottom:17px}.form-section-heading h2{font-size:21px;line-height:28px}.form-section-heading p{font-size:11px;line-height:19px}.form-grid{gap:0 12px}.form-grid.three{gap:0 9px}.field label{font-size:11px;line-height:18px}.field .input,.field input[type=number],.field input[type=text],.field select{padding-left:9px;font-size:12px}.field select{padding-right:25px;background-position:right 9px center}.field .hint{font-size:10px}.form-section textarea{font-size:12px}.sketch-row{flex-direction:column}.sketch-row img{width:160px;max-height:140px}.readiness{position:static;width:100%;display:block;padding:19px 17px}.readiness h2{font-size:21px}.readiness ul{margin:12px 0}.form-actions{padding-bottom:0;gap:8px}.form-actions .btn{flex:1;padding:0 11px;font-size:12px}.measurement-grid{gap:0 9px}.measurement .field label{font-size:10px}.measurement .input,.measurement .select{font-size:11px;padding-left:7px}.scenario-toolbar{padding:12px;gap:12px}.scenario-toolbar .evidence-badge{font-size:10px}.scenario-toolbar .label-inline{font-size:11px;margin-right:5px}.scenario-toolbar .energy-field label{font-size:11px}.energy-field select{width:90px;height:34px}.scenario-toolbar>.plain-link{margin-left:auto;font-size:11px}.scenario-state{font-size:10px}.model-context{font-size:11px;line-height:20px;padding:10px 12px}#engine{min-height:700px}.conclusion-report{padding:22px 16px}.report-top{display:block}.report-top>.evidence-badge{margin-top:13px}.report-top h2{font-size:23px;line-height:31px}.report-section{padding-top:22px}.report-section p,.report-section li{font-size:12px;line-height:23px}.report-section h3{font-size:16px}.feedback-panel{display:block;padding:22px 17px}.knowledge-heading{display:block}.knowledge-heading h2{font-size:25px}.knowledge-heading .field{width:100%;margin-top:12px}.knowledge-record{grid-template-columns:1fr;padding:16px}.knowledge-record .btn{justify-self:start}.app-footer{padding:15px 12px;display:block;font-size:10px;line-height:19px}.app-footer span{display:block;margin-bottom:6px}.dialog-heading{padding:17px}.dialog-heading h2{font-size:22px}.dialog-body{padding:18px}.empty-state{padding:32px 18px}.empty-state h2{font-size:23px}.empty-state p{font-size:12px;line-height:23px}.toast{font-size:12px;width:max-content}.page-heading:has(#goVisualTop){display:block}#goVisualTop{margin-top:15px;max-width:none}.measurement-heading{gap:12px}}
+@media print{.app-header,.step-nav,.app-footer,.feedback-panel,.knowledge-section,.page-heading>.btn,.notice{display:none!important}.app-main{padding:0;max-width:none}#step1,#step2{display:none!important}#step3,#analysisOutput{display:block!important}.conclusion-layout{display:block}.conclusion-report{border:0;padding:0}.report-section{break-inside:avoid}.report-scene{max-height:330px;object-fit:contain}body{background:white}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:760px){.app-header .header-tools{display:none}.app-header .mobile-tools{display:block;margin-left:auto}}
+</style></head>
+<body>
+<header class="header--compact app-header"><div class="brand-block"><img class="brand-logo" src="data:image/png;base64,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" alt="Thermo Fisher Scientific"></div><div class="app-identity"><strong>SEM Field Lab</strong><span>样品与磁场工作台</span></div><div class="header-tools"><span id="storageState" class="save-state">本地档案</span><button class="btn btn-outline btn-sm" id="importBtn">导入档案</button><button class="btn btn-outline btn-sm" id="backupBtn">导出备份</button><button class="plain-link" id="referencesBtn">单位与模型依据</button></div><details class="mobile-tools"><summary>菜单</summary><div><button class="plain-link" id="mobileImport">导入档案</button><button class="plain-link" id="mobileBackup">导出备份</button><button class="plain-link" id="mobileReferences">单位与模型依据</button></div></details><input type="file" id="importFile" accept="application/json,.json" hidden></header>
+<nav class="step-nav" aria-label="工作流程"><button data-step="1" aria-current="step"><b>01</b><span>样品档案<small>描述形状 · 标记磁极 · 录入测点</small></span></button><button data-step="2"><b>02</b><span>可视化<small>镜筒 · 样品 · 磁场 · 电子束</small></span></button><button data-step="3"><b>03</b><span>结论与指导<small>条件比较 · 实验反馈 · 知识留档</small></span></button></nav>
+<main class="app-main">
+<section id="step1" class="step-page" aria-labelledby="profileTitle">
+ <div class="page-heading"><div><div class="eyebrow">SAMPLE PROFILE</div><h1 id="profileTitle">从样品信息开始</h1><p class="lede">不清楚的信息可以留空；已知事实、测量值和试算假设会分别保留。</p></div><button class="btn btn-primary" id="goVisualTop">保存并进入可视化</button></div>
+ <div class="profile-layout">
+  <aside class="library"><div class="library-heading"><h2>我的样品</h2><button class="plain-link" id="newSample">＋ 新建</button></div><div id="sampleList"></div><div class="library-bottom"><p>档案保存在当前浏览器，可导出备份或转移到其他电脑。</p><button class="plain-link" id="exportSample">导出当前样品</button></div></aside>
+  <form id="profileForm" novalidate>
+   <section class="form-section"><div class="form-section-heading"><span>01</span><div><h2>样品是什么？</h2><p>使用稳定的编号，便于把后续图像和分析归到同一样品。</p></div></div><div class="form-grid"><div class="field"><label for="sampleCode">样品编号</label><input id="sampleCode" data-bind="code" class="input" maxlength="80" placeholder="例如 MAG-001"></div><div class="field"><label for="sampleName">样品名称</label><input id="sampleName" data-bind="name" class="input" maxlength="120" placeholder="例如 磁性金属块 A"></div><div class="field"><label for="material">材料 / 磁性类型</label><input id="material" data-bind="material" class="input" maxlength="160" placeholder="不清楚可留空"></div><div class="field"><label for="purpose">这次重点比较什么？</label><select id="purpose" data-bind="purpose" class="select"><option value="astig">摆放与像散差异</option><option value="wd">工作距离 WD</option><option value="position">不同观察位置</option><option value="general">整体了解漏磁影响</option></select></div></div></section>
+   <section class="form-section"><div class="form-section-heading"><span>02</span><div><h2>外形和尺寸怎样？</h2><p>原始摆放：样品顶面中心为原点，x/y 在顶面内，z 向上；长度单位统一为 mm。</p></div></div><div class="form-grid"><div class="field"><label for="geometryKind">几何描述</label><select id="geometryKind" data-bind="geometry.kind" class="select"><option value="cuboid">规则长方体</option><option value="approximate">其他 / 不规则外形（外包络近似）</option></select></div><div class="field"><label for="geometryBasis">尺寸依据</label><select id="geometryBasis" data-bind="geometry.basis" class="select"><option value="estimated">目测 / 估计</option><option value="measured">尺量 / 实测</option><option value="drawing">图纸 / CAD 标注</option><option value="example">演示数据</option></select></div></div><div class="form-grid three"><div class="field"><label for="dimX">x 方向长度 / mm</label><input id="dimX" data-dimension="0" class="input" type="number" min="0.1" max="50" step="0.1"></div><div class="field"><label for="dimY">y 方向宽度 / mm</label><input id="dimY" data-dimension="1" class="input" type="number" min="0.1" max="50" step="0.1"></div><div class="field"><label for="dimZ">z 方向高度 / mm</label><input id="dimZ" data-dimension="2" class="input" type="number" min="0.1" max="50" step="0.1"></div></div><div class="field"><label for="shapeDescription">形状描述与厚度变化</label><textarea id="shapeDescription" data-bind="geometry.description" class="textarea" rows="3" maxlength="4000" placeholder="例如：一侧有缺口，底部近似平整，最高处约 5 mm；可在图中标 x/y/z 和 N/S。"></textarea><p class="hint" id="shapeHint">当前使用长方体解析磁场。支持的尺寸范围为 0.1–50 mm。</p></div><div class="sketch-row"><div><label class="label" for="sketchFile">外形 / 磁极示意图（可选）</label><input id="sketchFile" type="file" accept="image/png,image/jpeg,image/webp"><p class="hint">上传 PNG/JPEG/WebP；保存在本地。图中建议标注尺寸、观察面和 N/S。</p><button type="button" class="plain-link" id="removeSketch" hidden>移除示意图</button></div><img id="sketchPreview" alt="样品外形和磁极示意图" hidden></div></section>
+   <section class="form-section"><div class="form-section-heading"><span>03</span><div><h2>磁极在哪里？</h2><p>磁极标记用于确定磁化方向，磁场强度在下一组测点中录入。</p></div></div><div class="form-grid"><div class="field"><label for="poleStatus">磁极辨识情况</label><select id="poleStatus" data-bind="magnetics.poleStatus" class="select"><option value="unknown">尚未确认</option><option value="pair">已标识一对 N/S</option><option value="multiple">多极 / 分散磁区</option></select></div><div class="field"><label for="northFace" id="northLabel">试算 N 极朝向（假设）</label><select id="northFace" data-bind="magnetics.northFace" class="select"><option value="+z">+z：顶面</option><option value="-z">−z：底面</option><option value="+x">+x：长度方向正端</option><option value="-x">−x：长度方向负端</option><option value="+y">+y：宽度方向正端</option><option value="-y">−y：宽度方向负端</option></select></div></div><div class="axis-guide" id="axisGuide"></div><div class="field"><label for="poleNotes">磁极标记依据 / 区域说明</label><textarea id="poleNotes" data-bind="magnetics.poleNotes" class="textarea" rows="2" maxlength="4000" placeholder="例如：指南针/高斯计确认顶面为 N；或磁极集中在某两处，已在图上标记。"></textarea></div></section>
+   <section class="form-section"><div class="form-section-heading"><span>04</span><div><h2>有没有磁场测量？</h2><p>每个读数都需要位置和方向；单轴读数不会被当作磁场模值。</p></div></div><div class="field"><label for="fieldStatus">可用数据</label><select id="fieldStatus" data-bind="magnetics.fieldStatus" class="select"><option value="unknown">还没有实测，先做趋势试算</option><option value="measured">有已知位置的磁场测量</option></select></div><div id="assumptionPanel" class="assumption-panel"><div class="field"><label for="assumedField">试算参考 |B| / mT</label><input id="assumedField" data-bind="assumptions.reference_mT" class="input" type="number" min="0" max="1000" step="0.01"><p class="hint">基准摆放、顶面中心上方 1 mm。默认 1 mT 是探索参数，未知实测值仍保存为空。</p></div></div><div id="measurementPanel" hidden><div id="measurements"></div><button type="button" class="btn btn-outline btn-sm" id="addMeasurement">＋ 添加测点</button><p class="hint">可输入 |B|、单轴分量或三轴读数。z 为相对顶面的坐标，正值在样品上方；探头坐标需先换算为样品坐标。</p></div><div id="calibrationPreview" class="calibration-preview" aria-live="polite"></div></section>
+   <section class="form-section"><div class="form-section-heading"><span>05</span><div><h2>带着什么实验问题进入模型？</h2><p>实际设备与模式作为记录保存；当前模型采用场自由样品区近似。</p></div></div><div class="form-grid"><div class="field"><label for="instrument">SEM 型号 / 编号</label><input id="instrument" data-bind="experiment.instrument" class="input" maxlength="160" placeholder="可留空"></div><div class="field"><label for="lensMode">实际物镜模式</label><select id="lensMode" data-bind="experiment.lensMode" class="select"><option value="unknown">尚未确认</option><option value="field-free">场自由 / 非浸没</option><option value="immersion">浸没 / 透镜场覆盖样品</option></select></div><div class="field"><label for="initialEnergy">试算电子能量</label><select id="initialEnergy" data-bind="experiment.energy_keV" class="select" data-number><option value="5">5 keV</option><option value="10">10 keV</option><option value="20">20 keV</option><option value="30">30 keV</option></select></div><div class="field"><label for="operator">记录人（可选）</label><input id="operator" data-bind="experiment.operator" class="input" maxlength="100"></div></div><div class="field"><label for="observations">已经观察到的现象 / 希望核对的问题</label><textarea id="observations" data-bind="experiment.observations" class="textarea" maxlength="6000" placeholder="例如：靠某边像散更明显；平放与侧放差别较大；请记录图像编号或实验日期。"></textarea></div></section>
+   <div id="profileErrors" class="form-errors" role="alert" hidden></div><div class="form-actions"><button type="button" class="btn btn-outline" id="saveProfile">保存档案</button><button type="submit" class="btn btn-primary">进入可视化 →</button></div>
+  </form>
+  <aside class="readiness"><h2>这份档案能支持什么？</h2><div id="readinessBadge" class="evidence-badge">趋势试算</div><ul id="readinessList"></ul><div class="readiness-note"><strong>近似会跟着结论走</strong><p>几何不规则、磁极未知、单点标定和物镜模式未确认等限制，会保存在分析快照与导出报告中。</p></div><div class="meta-small" id="profileMeta"></div></aside>
+ </div>
+</section>
+<section id="step2" class="step-page" aria-labelledby="visualTitle" hidden>
+ <div class="page-heading"><div><div class="eyebrow">VISUAL EXPLORATION</div><h1 id="visualTitle">把样品放进模型</h1><p id="visualSampleInfo" class="lede"></p></div><button class="btn btn-primary" id="analyzeBtn">生成结论与指导 →</button></div>
+ <div class="scenario-toolbar"><div><span class="label-inline">模型依据</span><span class="evidence-badge" id="visualGrade"></span></div><div class="field energy-field"><label for="simEnergy">电子能量</label><select id="simEnergy" class="select"><option value="5">5 keV</option><option value="10">10 keV</option><option value="20">20 keV</option><option value="30">30 keV</option></select></div><span id="engineState" class="scenario-state">正在载入样品…</span><button class="plain-link" id="backProfile">编辑档案</button></div>
+ <div class="model-context" id="modelContext"></div><div class="progress-line" id="analysisProgress" role="status" hidden></div><iframe id="engine" src="simulation.html" title="SEM 镜筒、样品、磁场和电子束可视化" height="1180"></iframe>
+</section>
+<section id="step3" class="step-page" aria-labelledby="conclusionTitle" hidden>
+ <div class="page-heading"><div><div class="eyebrow">CONCLUSION & KNOWLEDGE</div><h1 id="conclusionTitle">把观察变成可复用的结论</h1><p class="lede">每次留档保留样品版本、条件、计算结果和实验反馈。</p></div><button class="btn btn-outline" id="regenerateBtn">重新分析当前条件</button></div>
+ <div id="analysisEmpty" class="empty-state"><h2>先完成一次条件比较</h2><p>将计算 3 种真实摆放 × 3 个代表位置 × 3 种 WD，共 27 组条件，并保留当前自选观察点的结果。</p><button class="btn btn-primary" id="startAnalysis">开始分析</button></div>
+ <div id="analysisOutput" hidden><div id="staleNotice" class="notice" hidden>档案或试算条件已变化。当前显示历史条件，请重新分析后留档。</div><div class="conclusion-layout"><article class="conclusion-report" id="reportContent"></article><aside class="feedback-panel"><h2>实验反馈与留档</h2><div class="field"><label for="verificationStatus">实验核对状态</label><select id="verificationStatus" class="select"><option value="pending">待实验核对</option><option value="supported">实验支持模型趋势</option><option value="not_supported">实验未支持模型趋势</option><option value="mixed">部分支持 / 有差异</option></select></div><div class="field"><label for="verificationNote">实验反馈（用户录入）</label><textarea id="verificationNote" class="textarea" maxlength="6000" placeholder="记录实际模式、WD、Stig 变化、图像编号及与预测的差异。"></textarea></div><div class="field"><label for="verificationSource">实验日期 / 图像或记录出处</label><input id="verificationSource" class="input" maxlength="1000" placeholder="用于日后回查原始证据"></div><div class="field"><label for="knowledgeTags">检索标签</label><input id="knowledgeTags" class="input" maxlength="240" placeholder="例如 金属磁铁，侧放，边缘"></div><button class="btn btn-primary btn-block" id="archiveAnalysis">保存到知识记录</button><div class="report-actions"><button class="btn btn-outline btn-sm" id="exportReport">导出报告</button><button class="btn btn-outline btn-sm" id="exportMarkdown">导出 Markdown</button><button class="btn btn-outline btn-sm" id="printReport">打印 / 存为 PDF</button></div><p class="hint">报告包含模型限制和文献链接；实验反馈保持为用户记录。</p></aside></div></div>
+ <section class="knowledge-section"><div class="knowledge-heading"><div><h2>知识记录</h2><p>按样品和标签检索，回看当时的数据与结论。</p></div><div class="field"><label class="sr-only" for="knowledgeSearch">检索知识记录</label><input class="input" id="knowledgeSearch" type="search" placeholder="搜索样品、结论、标签"></div></div><div id="knowledgeList"></div></section>
+</section>
+</main>
+<footer class="app-footer"><span>SEM Field Lab 0.1 · 本地研究辅助应用</span><span>模型推断需与实际 SEM 条件及实验结果核对。</span><button class="plain-link" id="schemaBtn">导出样品接口模板</button></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="referenceDialog"><div class="dialog-heading"><h2>单位与模型依据</h2><button class="plain-link" id="closeReferences">关闭 ×</button></div><div class="dialog-body"><h3>磁极化与空间磁场分别记录</h3><p>材料 J = μ₀M、剩磁 Br、样品漏磁 B 和物镜磁场是不同的量。1 T = 1,000 mT = 1,000,000 µT = 10,000 G；1 mT = 10 G。</p><p>场自由 SEM 的样品侧物镜场在本模型中近似为 0。浸没式 LVSEM 有 WD 1 mm、200 eV 下约 106 mT 的文献实例，它不代表本机或 WD 2/5/10 mm 的实际场强。</p><h3>计算范围</h3><p>采用孤立均匀磁化长方体的解析漏磁，及恒能量相对论洛伦兹轨迹；不规则外形仅使用明确标注的包络近似。未求解极靴磁响应、实际物镜、磁畴、减速电场和探测器。</p><p>磁极方向先由档案指定；测点只拟合磁化幅度。单个测点可决定该方向假设下的幅度，但不能检验空间分布；多点测量会保留拟合残差。多极样品尚不支持完整分区磁化求解。</p><div id="referenceLinks"></div></div></dialog>
+<script>function fieldRaw(point,d,axis,J=1){
+ const p=[point[0],point[1],point[2]+d[2]/2];
+ if(Math.abs(p[0])<d[0]/2-1e-9&&Math.abs(p[1])<d[1]/2-1e-9&&Math.abs(p[2])<d[2]/2-1e-9)return null;
+ if(J===0)return [0,0,0];
+ const other=[0,1,2].filter(a=>a!==axis),a=other[0],b=other[1],out=[0,0,0];
+ for(const face of [-1,1]){
+  let w=p[axis]-face*d[axis]/2;if(Math.abs(w)<1e-12)w=w<0?-1e-12:1e-12;
+  const val=[0,0,0];
+  for(const i of [-1,1]){const X=p[a]-i*d[a]/2;for(const j of [-1,1]){const Y=p[b]-j*d[b]/2,R=Math.hypot(X,Y,w),s=i*j;val[a]-=s*Math.asinh(Y/Math.hypot(X,w));val[b]-=s*Math.asinh(X/Math.hypot(Y,w));val[axis]+=s*Math.atan(X*Y/(w*R));}}
+  for(let k=0;k<3;k++)out[k]+=face*J/(4*Math.PI)*val[k];
+ }
+ return out;
+}
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),VERSION='0.1.0',KEY='sem-field-lab-v1';
+const clone=o=>JSON.parse(JSON.stringify(o)),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=prefix=>prefix+'-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9));
+const now=()=>new Date().toISOString(),date=t=>new Date(t).toLocaleString('zh-CN',{hour12:false}),number=v=>v===''||v===null||v===undefined?null:Number(v),finite=v=>typeof v==='number'&&Number.isFinite(v);
+const fmt=(v,d=3)=>!finite(v)?'—':v===0?'0':Math.abs(v)<.001?v.toExponential(1):Number(v.toPrecision(d)).toString();
+const norm=v=>Math.hypot(...v),stable=o=>Array.isArray(o)?'['+o.map(stable).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+stable(o[k])).join(',')+'}':JSON.stringify(o);
+function hash(o){const s=stable(o);let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return (h>>>0).toString(16).padStart(8,'0');}
+const FACE={'+x':{axis:0,sign:1,label:'+x'},'-x':{axis:0,sign:-1,label:'−x'},'+y':{axis:1,sign:1,label:'+y'},'-y':{axis:1,sign:-1,label:'−y'},'+z':{axis:2,sign:1,label:'+z'},'-z':{axis:2,sign:-1,label:'−z'}};
+const POSE={flatZ:'基准摆放',sideX:'绕 y 轴侧翻 90°',flatX:'绕 z 轴旋转 90°'},POSITION={center:'中心 C',edge:'近边 E',corner:'近角 K'};
+const STATUS={pending:'待实验核对',supported:'实验支持模型趋势',not_supported:'实验未支持模型趋势',mixed:'部分支持 / 有差异'};
+const REFERENCES=[{title:'NIST — Units for Magnetic Properties',url:'https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf',note:'B、M、J 与 G/T 换算。'},{title:'Knell G., Plies E. (2000), Ultramicroscopy 81:123–127',url:'https://pubmed.ncbi.nlm.nih.gov/10782637/',note:'特定浸没式 LVSEM 的 106 mT 实例；WD 1 mm、200 eV。核对范围为公开摘要。'},{title:'ZEISS — Magnetic Samples and Gemini Optics (2017)',url:'https://asset-downloads.zeiss.com/catalogs/download/mic/f94ce54c-8846-4d3a-b0ed-1f4341be361c/EN_wp_Magnetic_Samples_Gemini_FE_SEM.pdf',note:'样品漏磁与偏转、散焦、像散；场自由和浸没模式的区别。'},{title:'Magpylib — Physics and Computation',url:'https://magpylib.readthedocs.io/en/stable/_pages/user_guide/guide_resources_01_physics.html',note:'均匀磁化长方体解析场的方法背景。'}];
+let persistOK=true,store,activeStep=1,engineReady=false,pendingModel=null,lastSnapshot=null,lastAnalysis=null,viewingRecordId=null,busy=false,requestId=null,analysisProfile=null,autosaveTimer=0,toastTimer=0,appliedKey=null;
+function makeSample(example=false){const time=now();return {id:uid('sample'),schemaVersion:1,revision:1,code:example?'DEMO-001':'SMP-'+new Date().toISOString().slice(0,10).replaceAll('-',''),name:example?'10 × 10 × 5 mm 示例磁性块':'新样品',material:'',purpose:'astig',isExample:example,geometry:{kind:'cuboid',basis:example?'example':'estimated',dimensions_mm:example?[10,10,5]:[null,null,null],description:'',sketch:null},magnetics:{poleStatus:'unknown',northFace:'+z',poleNotes:'',fieldStatus:'unknown',measurements:[]},assumptions:{reference_mT:1,referencePosition_mm:[0,0,1],uniformMagnetization:true},experiment:{instrument:'',lensMode:'unknown',energy_keV:10,operator:'',observations:''},createdAt:time,updatedAt:time,committedFingerprint:null};}
+function semanticSample(p){const q=clone(p);delete q.updatedAt;delete q.committedFingerprint;delete q.revision;return q;}
+function newStore(){const p=makeSample(true);p.committedFingerprint=hash(semanticSample(p));return {format:'sem-field-lab',schemaVersion:1,selectedId:p.id,samples:[p],knowledge:[]};}
+function toast(message,error=false){$('toast').textContent=message;$('toast').className='toast'+(error?' error':'');$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,error?7000:3600);}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));persistOK=true;$('storageState').textContent='已保存在本地浏览器';return true;}catch(error){persistOK=false;$('storageState').textContent='本地存储不可用，请导出备份';toast('本地存储未成功，请及时导出备份；当前内容仍保留在页面中。',true);return false;}}
+function current(){return store.samples.find(p=>p.id===store.selectedId)||store.samples[0];}
+function meaningfulChange(){const p=current();p.updatedAt=now();if(lastAnalysis&&!viewingRecordId)lastAnalysis.stale=true;appliedKey=null;clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>{persist();renderLibrary();},450);updateReadiness();}
+function getPath(o,path){return path.split('.').reduce((v,k)=>v?.[k],o);}
+function setPath(o,path,value){const keys=path.split('.');let p=o;for(const k of keys.slice(0,-1))p=p[k];p[keys.at(-1)]=value;}
+function measurement(){return {id:uid('point'),position_mm:[0,0,1],kind:'magnitude',unit:'mT',values:[null,null,null],source:'',measuredAt:''};}
+function derive(p){
+ const errors=[],limits=[],d=p.geometry.dimensions_mm,face=FACE[p.magnetics.northFace]||FACE['+z'];
+ if(!Array.isArray(d)||d.length!==3||d.some(v=>!finite(v)||v<.1||v>50))errors.push('请提供 0.1–50 mm 范围内的 x/y/z 尺寸。');
+ if(!p.name.trim())errors.push('请填写样品名称。');
+ if(p.isExample)limits.push('当前为演示档案，不是实际样品的测量记录。');
+ if(p.geometry.kind!=='cuboid')limits.push('不规则外形仅采用外包络长方体；局部缺口和厚度变化未进入场求解。');
+ if(p.geometry.basis!=='measured'&&p.geometry.basis!=='drawing')limits.push('几何尺寸包含估计或演示数据。');
+ if(p.magnetics.poleStatus==='unknown')limits.push(`磁极尚未确认，当前均匀磁化方向 ${face.label} 是假设。`);
+ if(p.magnetics.poleStatus==='multiple')limits.push('多极/分散磁区尚未分区求解；统一磁化模型只能作示意比较。');
+ if(p.experiment.lensMode==='unknown')limits.push('实际物镜模式未确认，计算采用场自由样品区近似。');
+ if(p.experiment.lensMode==='immersion')limits.push('实际记录为浸没模式；本模型不包含该物镜场及其对样品的磁化作用。');
+ const result={errors,limits,axis:face.axis,sign:face.sign,J_mT:null,grade:'趋势试算',fit:null,measured:false,modelLabel:'试算假设'};
+ if(errors.length)return result;
+ const basis=pos=>fieldRaw(pos,d,face.axis,face.sign);
+ if(p.magnetics.fieldStatus==='unknown'){
+  const value=p.assumptions.reference_mT,coefficient=norm(basis([0,0,1]));
+  if(!finite(value)||value<0||value>1000)errors.push('试算参考漏磁应为 0–1000 mT。');else result.J_mT=value/coefficient;
+  limits.push(`没有样品漏磁实测值，顶面中心上方 1 mm 的 ${fmt(value)} mT 仅作试算。`);
+ }else{
+  const observations=[];let measurementCount=0;
+  if(!p.magnetics.measurements.length)errors.push('请至少添加一个完整测点，或切换为无实测的趋势试算。');
+  p.magnetics.measurements.forEach((m,index)=>{
+   const pos=m.position_mm;if(!Array.isArray(pos)||pos.length!==3||pos.some(v=>!finite(v)||Math.abs(v)>500)){errors.push(`测点 ${index+1} 的坐标不完整或超出 ±500 mm。`);return;}
+   const b=basis(pos);if(!b){errors.push(`测点 ${index+1} 位于近似块体内部，请核对顶面原点和坐标。`);return;}
+   const factor={mT:1,uT:.001,G:.1}[m.unit],kind=m.kind;
+   if(!factor||!['magnitude','x','y','z','vector'].includes(kind)){errors.push(`测点 ${index+1} 的类型或单位不受支持。`);return;}
+   const values=kind==='vector'?m.values.slice(0,3):[m.values[0]];
+   if(values.some(v=>!finite(v)||Math.abs(v)>1e7)||(kind==='magnitude'&&values[0]<0)){errors.push(`测点 ${index+1} 的磁场读数缺失或无效。`);return;}
+   measurementCount++;
+   if(kind==='magnitude')observations.push({a:norm(b),y:values[0]*factor,point:index});
+   else if(kind==='vector')b.forEach((a,i)=>observations.push({a,y:values[i]*factor,point:index}));
+   else{const k={x:0,y:1,z:2}[kind];if(Math.abs(b[k])<Math.max(norm(b)*1e-5,1e-12)){errors.push(`测点 ${index+1} 的该轴分量对当前磁化方向不敏感，请提供其他分量或核对磁极方向。`);return;}observations.push({a:b[k],y:values[0]*factor,point:index});}
+  });
+  if(!errors.length&&observations.length){
+   const den=observations.reduce((s,o)=>s+o.a*o.a,0),J=observations.reduce((s,o)=>s+o.a*o.y,0)/den;
+   if(!Number.isFinite(J)||J<0)errors.push('测点符号与所设 N/S 方向不一致，请核对探头方向或磁极标记。');
+   else{result.J_mT=J;result.measured=true;result.modelLabel='测点拟合';const rmse=Math.sqrt(observations.reduce((s,o)=>s+(o.a*J-o.y)**2,0)/observations.length),rms=Math.sqrt(observations.reduce((s,o)=>s+o.y**2,0)/observations.length);result.fit={measurementCount,components:observations.length,rmse_mT:rmse,relativeResidual:rms>0?rmse/rms:null,predictions:observations.map(o=>({measurementIndex:o.point,observed_mT:o.y,predicted_mT:o.a*J}))};result.grade=p.geometry.kind==='cuboid'&&p.magnetics.poleStatus==='pair'?'测点标定模型':'含假设的标定';
+    if(measurementCount===1)limits.push('只有一个测点；仅约束该方向假设下的幅度，未检验空间分布。');
+    else limits.push(`使用 ${measurementCount} 个测点拟合；残差 ${fmt(rmse)} mT${rms>0?`（相对 ${fmt(rmse/rms*100)}%）`:''}，不是测量不确定度或完整模型验证。`);
+   }
+  }
+ }
+ limits.push('未求解真实物镜、极靴/台面磁响应、磁畴、减速电场和探测器；Δk 不等同于实际 Stig 读数或分辨率。');
+ return result;
+}
+function profileModel(p){const d=derive(p);if(d.errors.length)throw new Error(d.errors.join('\n'));return {id:p.id,revision:p.revision,modelKey:hash(p),dimensions_mm:p.geometry.dimensions_mm.slice(),axis:d.axis,sign:d.sign,J_mT:d.J_mT,energy_keV:p.experiment.energy_keV,modelLabel:d.grade,approximate:p.geometry.kind!=='cuboid'};}
+function commit(){const p=current(),fingerprint=hash(semanticSample(p));if(p.committedFingerprint!==fingerprint){p.revision++;p.committedFingerprint=fingerprint;p.updatedAt=now();}persist();renderLibrary();updateReadiness();return p;}
+function renderLibrary(){$('sampleList').innerHTML=store.samples.map(p=>`<button class="sample-button ${p.id===store.selectedId?'active':''}" data-sample="${esc(p.id)}"><strong>${esc(p.name||'未命名样品')}</strong><span>${esc(p.code||'未编号')} · v${p.revision}${p.isExample?' · 演示':''}</span><span>${p.geometry.dimensions_mm.map(x=>finite(x)?fmt(x):'?').join(' × ')} mm</span></button>`).join('');}
+function renderMeasurements(){const rows=current().magnetics.measurements;$('measurements').innerHTML=rows.map((m,i)=>`<section class="measurement" data-measurement="${esc(m.id)}"><div class="measurement-heading"><strong>测点 ${i+1}</strong><button type="button" class="plain-link delete-measurement" data-remove-measurement="${esc(m.id)}">移除此点</button></div><div class="measurement-grid">${['x','y','z'].map((v,k)=>`<div class="field"><label for="m-${m.id}-p${k}">${v} 坐标 / mm</label><input class="input" type="number" step="0.1" id="m-${m.id}-p${k}" data-m-position="${k}" value="${m.position_mm[k]??''}"></div>`).join('')}<div class="field"><label for="m-${m.id}-kind">测量类型</label><select class="select" data-m-kind id="m-${m.id}-kind">${[['magnitude','模值 |B|'],['x','单轴 Bx'],['y','单轴 By'],['z','单轴 Bz'],['vector','三轴 Bx/By/Bz']].map(([v,t])=>`<option value="${v}" ${m.kind===v?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label for="m-${m.id}-unit">单位</label><select class="select" data-m-unit id="m-${m.id}-unit">${[['mT','mT'],['uT','µT'],['G','G']].map(([v,t])=>`<option value="${v}" ${m.unit===v?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label for="m-${m.id}-date">测量日期</label><input class="input" type="date" data-m-date id="m-${m.id}-date" value="${esc(m.measuredAt)}"></div>${(m.kind==='vector'?[0,1,2]:[0]).map(k=>`<div class="field"><label for="m-${m.id}-v${k}">${m.kind==='vector'?['Bx','By','Bz'][k]:'读数'} / ${m.unit==='uT'?'µT':m.unit}</label><input class="input" type="number" step="any" data-m-value="${k}" id="m-${m.id}-v${k}" value="${m.values[k]??''}"></div>`).join('')}</div><div class="field"><label for="m-${m.id}-source">仪器 / 探头轴向依据 / 原始记录</label><input class="input" data-m-source id="m-${m.id}-source" maxlength="1000" value="${esc(m.source)}" placeholder="例如：三轴高斯计，坐标已换算到样品 x/y/z"></div></section>`).join('');}
+function updateReadiness(){
+ const p=current(),d=derive(p);$('readinessBadge').textContent=d.errors.length?'信息待补充':d.grade;
+ $('readinessList').innerHTML=[p.geometry.kind==='cuboid'?'几何：均匀长方体解析场':'几何：不规则外形的包络近似',p.magnetics.poleStatus==='pair'?'磁极：已标记一对 N/S':p.magnetics.poleStatus==='multiple'?'磁极：存在多磁区，当前未分区求解':'磁极：方向仍是假设',d.measured?`场强：${d.fit.measurementCount} 个测点拟合`:'场强：未实测，使用试算幅度',...d.errors].map(t=>`<li>${esc(t)}</li>`).join('');
+ $('profileMeta').textContent=`${p.code||'未编号'} · 版本 ${p.revision}\n最近更新 ${date(p.updatedAt)}`;
+ $('shapeHint').textContent=p.geometry.kind==='cuboid'?'当前使用长方体解析磁场；支持尺寸 0.1–50 mm。':'请给出包住样品的 x/y/z 最大尺寸；描述与图示会保留，但缺口和局部曲面尚不进入求解。';
+ $('northLabel').textContent=p.magnetics.poleStatus==='pair'?'已标记的 N 极朝向':'试算 N 极朝向（假设）';
+ $('axisGuide').textContent=p.magnetics.poleStatus==='multiple'?'请在示意图和文字中保留各磁区的位置。当前只能用统一方向近似，结论不会当作多极样品的完整预测。':`原点在顶面中心，样品向 −z 延伸；N 极沿 ${FACE[p.magnetics.northFace].label}，另一端按相反方向处理${p.magnetics.poleStatus==='pair'?'。':'（当前为假设）。'}`;
+ $('measurementPanel').hidden=p.magnetics.fieldStatus!=='measured';$('assumptionPanel').hidden=p.magnetics.fieldStatus==='measured';
+ $('calibrationPreview').innerHTML=d.errors.length?`待补充：${esc(d.errors.join('；'))}`:`<strong>${esc(d.grade)}</strong> · 推算 J = ${fmt(d.J_mT)} mT${d.fit?`；拟合残差 ${fmt(d.fit.rmse_mT)} mT；${d.fit.measurementCount===1?'单点未验证空间分布':`${d.fit.measurementCount} 点拟合，须结合残差判断`}`:'；参考漏磁属于试算参数'}`;
+ if(lastAnalysis)$('staleNotice').hidden=!lastAnalysis.stale;
+}
+function renderProfile(){const p=current();document.querySelectorAll('[data-bind]').forEach(el=>el.value=getPath(p,el.dataset.bind)??'');document.querySelectorAll('[data-dimension]').forEach(el=>el.value=p.geometry.dimensions_mm[Number(el.dataset.dimension)]??'');renderMeasurements();$('sketchPreview').hidden=!p.geometry.sketch;$('removeSketch').hidden=!p.geometry.sketch;if(p.geometry.sketch)$('sketchPreview').src=p.geometry.sketch.data;renderLibrary();updateReadiness();$('profileErrors').hidden=true;}
+function showErrors(errors){$('profileErrors').innerHTML=errors.map(t=>`<p>${esc(t)}</p>`).join('');$('profileErrors').hidden=!errors.length;if(errors.length)$('profileErrors').scrollIntoView({block:'center',behavior:'smooth'});}
+function showStep(n){activeStep=n;for(let i=1;i<=3;i++)$('step'+i).hidden=i!==n;document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.step)===n?'step':'false'));window.scrollTo({top:0,behavior:'instant'});}
+function send(type,payload={}){$('engine').contentWindow.postMessage({channel:'sem-field-lab',type,...payload},'*');}
+function applyCurrent(){const p=commit(),d=derive(p);if(d.errors.length){showStep(1);showErrors(d.errors);return false;}const model=profileModel(p);$('visualSampleInfo').textContent=`${p.name} · ${p.code||'未编号'} · v${p.revision} · ${p.geometry.dimensions_mm.join(' × ')} mm`;$('visualGrade').textContent=d.grade;$('modelContext').textContent=d.limits.slice(0,p.isExample?3:2).join(' ');if(model.modelKey!==appliedKey){$('simEnergy').value=p.experiment.energy_keV;pendingModel=model;appliedKey=model.modelKey;lastSnapshot=null;if(engineReady){send('apply',{profile:model});pendingModel=null;}}else if(lastSnapshot)$('simEnergy').value=lastSnapshot.state.energy_keV;return true;}
+function goVisual(){if(!applyCurrent())return;showStep(2);}
+function chooseSample(id){if(!store.samples.some(p=>p.id===id))return;commit();store.selectedId=id;lastAnalysis=null;viewingRecordId=null;lastSnapshot=null;appliedKey=null;persist();renderProfile();showStep(1);}
+function setBusy(value){busy=value;for(const id of ['analyzeBtn','regenerateBtn','startAnalysis'])$(id).disabled=value;$('analysisProgress').hidden=!value;}
+async function startAnalysis(){
+ if(busy)return;if(!applyCurrent())return;analysisProfile=clone(current());const frozenKey=hash(analysisProfile);showStep(2);setBusy(true);$('analysisProgress').textContent='正在准备样品与计算条件…';requestId=uid('run');
+ for(let n=0;n<80;n++){if(lastSnapshot?.sampleId===analysisProfile.id&&lastSnapshot.sampleRevision===analysisProfile.revision&&lastSnapshot.modelKey===frozenKey)break;await new Promise(r=>setTimeout(r,80));}
+ if(hash(current())!==frozenKey){setBusy(false);toast('分析准备期间档案发生变化，请重新分析。',true);return;}
+ if(!lastSnapshot||lastSnapshot.modelKey!==frozenKey){setBusy(false);toast('可视化尚未就绪，请稍后再试。',true);return;}
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));send('analyze',{requestId});
+}
+function makeConclusions(analysis){
+ const p=analysis.sample,d=derive(p),basis=analysis.engine.basis,rows=basis.comparison,valid=rows.filter(r=>r.ray_ok&&r.astig_ok&&finite(r.astig_per_m)),findings=[],guidance=[];
+ const prefix=p.geometry.kind==='cuboid'?'当前均匀磁化长方体模型':'当前外包络与均匀磁化近似';
+ findings.push(`${prefix}：${p.geometry.dimensions_mm.join(' × ')} mm，${d.measured?`${d.fit.measurementCount} 个测点拟合`:`参考漏磁 ${fmt(p.assumptions.reference_mT)} mT 的试算假设`}；本次为 ${POSE[basis.state.pose]}，观察点在当前顶面 x/y = ${fmt(basis.state.tx*basis.dimensions_mm[0]/2)} / ${fmt(basis.state.ty*basis.dimensions_mm[1]/2)} mm，电子能量 ${basis.state.energy_keV} keV。`);
+ if(valid.length){const byQ=[...valid].sort((a,b)=>a.astig_per_m-b.astig_per_m),byShift=[...valid].sort((a,b)=>a.shift_um-b.shift_um),best=byQ[0],qBest=byQ.filter(r=>Math.abs(r.astig_per_m-best.astig_per_m)<=Math.max(1e-7,Math.abs(best.astig_per_m)*.001)),shiftBest=byShift.filter(r=>Math.abs(r.shift_um-byShift[0].shift_um)<=Math.max(1e-7,Math.abs(byShift[0].shift_um)*.001));findings.push(`在当前观察点的三种 WD 中，模型 Δk 最小为 WD ${qBest.map(r=>r.wd_mm).join('/')} mm（${fmt(best.astig_per_m)} m⁻¹${qBest.length>1?'，显示精度下并列':''}）；未补偿偏移最小为 WD ${shiftBest.map(r=>r.wd_mm).join('/')} mm（${fmt(byShift[0].shift_um)} µm${shiftBest.length>1?'，显示精度下并列':''}）。${best.wd_mm!==byShift[0].wd_mm?'两项排序不同，应分别核对束流偏转和像散。':'这是所设入口束与场自由近似下的条件比较。'}`);if(valid.length<3)findings.push(`只有 ${valid.length}/3 个 WD 条件的两项指标均有效，其余分支超出模型范围，不纳入排序。`);guidance.push(qBest.length===valid.length&&valid.length>1?'可用 WD 的模型 Δk 在显示精度下相同，不据此推荐单一 WD；保留实际模式、探针条件与实验可用性的对照记录。':`以 WD ${qBest.map(r=>r.wd_mm).join('/')} mm 作为模型内优先复核候选，与其他档位在相同能量、探针条件和实际物镜模式下对照；该排序不能直接当作真实 SEM 的最佳 WD。`);}else{findings.push('当前观察点没有可用的完整参考束结果，停止给出 WD 优劣排序。');guidance.push('先核对磁场读数、单位、坐标与实际物镜模式，再选择适用的完整电子光学模型。');}
+ const active=analysis.engine.records.filter(r=>r.pose===basis.state.pose&&r.wd_mm===basis.state.wd_mm&&r.astig_ok&&r.ray_ok&&finite(r.astig_per_m));
+ if(active.length===3){const min=[...active].sort((a,b)=>a.astig_per_m-b.astig_per_m)[0],max=[...active].sort((a,b)=>b.astig_per_m-a.astig_per_m)[0];findings.push(Math.abs(max.astig_per_m-min.astig_per_m)<=Math.max(1e-7,Math.abs(max.astig_per_m)*.001)?`在当前摆放、WD ${basis.state.wd_mm} mm，三个代表位置的模型 Δk 在显示精度下相同，本次不作位置优劣排序。`:`在当前摆放、WD ${basis.state.wd_mm} mm 的三个代表位置，${POSITION[max.position]}的模型 Δk 最大（${fmt(max.astig_per_m)} m⁻¹），${POSITION[min.position]}最小（${fmt(min.astig_per_m)} m⁻¹）；这是该样品近似与参数下的结果。`);guidance.push(`按中心、近边、近角三个位置保留原消像散值图像及重新调节后的图像，记录位置、最佳焦点、Stig X/Y 和图像编号，再核对上述空间趋势。`);}
+ if(!d.measured)guidance.unshift('先在已知坐标与离面高度测量漏磁，确认 µT/mT/G 单位和探头方向；用实测替换试算幅度后重新分析。');
+ else if(d.fit.measurementCount===1)guidance.unshift('增加不同位置或高度的测点，检验当前方向与均匀磁化模型的空间分布；单点残差为零不代表模型已验证。');
+ if(p.magnetics.poleStatus!=='pair')guidance.unshift('先标记 N/S 与样品 x/y/z；多极区域需分别记录，不能由统一方向模型代替。');
+ if(p.geometry.kind!=='cuboid')guidance.push('补充外形轮廓、局部高度和磁区位置，后续替换包络模型；当前结果仅作趋势级线索。');
+ if(p.experiment.lensMode!=='field-free')guidance.push('先确认实际物镜模式；浸没模式或减速模式的定量解释需要对应的磁场/电场分布。');
+ if(basis.state.polarity<0)d.limits.unshift('本次可视化使用了反转磁化试算，已不同于档案标定的磁极状态。');
+ return {grade:d.grade,findings,guidance,limits:d.limits,fit:d.fit};
+}
+function reportHTML(a){const c=a.conclusion,p=a.sample,b=a.engine.basis,s=b.state;
+ return `<div class="report-top"><div><h2>${esc(p.name)}</h2><div class="report-meta">${esc(p.code||'未编号')} · 档案 v${p.revision} · ${esc(date(a.createdAt))}<br>${esc(POSE[s.pose])} · 当前 WD ${s.wd_mm} mm · ${s.energy_keV} keV · ${esc(a.engine.modelVersion)}</div></div><span class="evidence-badge">${esc(c.grade)}</span></div><section class="report-section"><h3>本次结论</h3><ol>${c.findings.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></section><section class="report-section"><h3>当前自选观察点 · WD 对照</h3><div class="report-table"><table><thead><tr><th>WD</th><th>入口样品漏磁 / mT</th><th>偏移 / µm</th><th>Δk / m⁻¹</th></tr></thead><tbody>${b.comparison.map(r=>`<tr><td>${r.wd_mm} mm</td><td>${fmt(r.B_at_entrance_mT)}</td><td>${r.ray_ok?fmt(r.shift_um):'分支超出范围'}</td><td>${r.astig_ok?fmt(r.astig_per_m):'分支超出范围'}</td></tr>`).join('')}</tbody></table></div><p class="quality-note">偏移为未补偿轴向入射束；Δk 来自已理想居中的参考束，二者不能直接互换。数值单位均为计算值，不含图示放大倍率。</p></section><section class="report-section"><h3>下一轮实验指导</h3><ol>${c.guidance.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></section><section class="report-section"><h3>摆放与代表位置的比较</h3><div class="report-table"><table><thead><tr><th>摆放</th><th>位置</th><th>当前 WD 的 Δk / m⁻¹</th></tr></thead><tbody>${a.engine.records.filter(r=>r.wd_mm===s.wd_mm).map(r=>`<tr><td>${esc(POSE[r.pose])}</td><td>${POSITION[r.position]}</td><td>${r.astig_ok&&r.ray_ok?fmt(r.astig_per_m):'分支超出范围'}</td></tr>`).join('')}</tbody></table></div></section><section class="report-section"><h3>证据与适用范围</h3><ul>${c.limits.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${p.experiment.observations?`<p><strong>档案中的实验观察（用户录入）：</strong>${esc(p.experiment.observations)}</p>`:''}${a.engine.image?`<img class="report-scene" src="${a.engine.image}" alt="本次分析时的 SEM 三维场景"><p class="report-image-caption">场景快照。镜筒是几何示意；轨迹显示可放大，表内数值不放大。</p>`:''}</section>`;
+}
+function renderAnalysis(){const a=lastAnalysis;$('analysisEmpty').hidden=!!a;$('analysisOutput').hidden=!a;if(!a)return;$('reportContent').innerHTML=reportHTML(a);$('staleNotice').hidden=!a.stale;$('archiveAnalysis').disabled=!!a.stale;$('archiveAnalysis').textContent=viewingRecordId?'保存实验反馈':'保存到知识记录';$('verificationStatus').value=a.feedback?.status||'pending';$('verificationNote').value=a.feedback?.note||'';$('verificationSource').value=a.feedback?.source||'';$('knowledgeTags').value=(a.tags||[]).join('，');}
+function renderKnowledge(){const q=$('knowledgeSearch').value.trim().toLowerCase(),rows=[...store.knowledge].reverse().filter(r=>[r.sample.name,r.sample.code,...r.tags,...r.conclusion.findings,r.feedback.note].join(' ').toLowerCase().includes(q));$('knowledgeList').innerHTML=rows.length?rows.map(r=>`<article class="knowledge-record"><div><h3>${esc(r.sample.name)} · ${esc(STATUS[r.feedback.status])}</h3><p>${esc(r.sample.code)} · v${r.sample.revision} · ${esc(date(r.createdAt))} · ${esc(r.conclusion.grade)}</p><p>${esc(r.conclusion.findings[1]||r.conclusion.findings[0])}</p>${r.tags.length?`<div class="record-tags">${r.tags.map(esc).join(' / ')}</div>`:''}</div><button class="btn btn-outline btn-sm" data-view-record="${esc(r.id)}">查看记录</button></article>`).join(''):`<div class="empty-state"><p>${q?'没有匹配的记录。':'尚无知识记录。完成分析后，可把条件、结论和实验反馈一起留档。'}</p></div>`;}
+function archive(){if(!lastAnalysis||lastAnalysis.stale){toast('请先分析当前条件。',true);return;}const status=$('verificationStatus').value,note=$('verificationNote').value.trim(),source=$('verificationSource').value.trim();if(status!=='pending'&&(!note||!source)){toast('记录实验支持或差异时，请补充反馈及实验出处。',true);return;}lastAnalysis.feedback={status,note,source,recordedAt:now(),sourceType:'user-entered'};lastAnalysis.tags=$('knowledgeTags').value.split(/[,，;；]/).map(s=>s.trim()).filter(Boolean).slice(0,20);lastAnalysis.updatedAt=now();let saved;if(viewingRecordId){saved=store.knowledge.find(r=>r.id===viewingRecordId);if(saved){saved.feedback=clone(lastAnalysis.feedback);saved.tags=lastAnalysis.tags.slice();saved.updatedAt=lastAnalysis.updatedAt;}}else{saved=clone(lastAnalysis);delete saved.stale;store.knowledge.push(saved);viewingRecordId=saved.id;}persist();renderAnalysis();renderKnowledge();toast('已保存分析快照与实验反馈。');}
+function download(blob,name){const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function jsonDownload(value,name){download(new Blob([JSON.stringify(value,null,2)],{type:'application/json;charset=utf-8'}),name);}
+function safeName(s){return String(s).replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,80)||'SEM-analysis';}
+function exportReport(){if(!lastAnalysis)return;const a=lastAnalysis,logo=document.querySelector('.brand-logo').src,feedback=a.feedback||{status:'pending',note:'',source:''};const text=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(a.sample.name)} · SEM 分析报告</title><style>body{font:14px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;color:#222;max-width:1020px;margin:32px auto;padding:0 24px}h2,h3{font-weight:400}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:20px}.logo{background:#e71316;width:205px}.report-top{margin-top:24px;display:flex;justify-content:space-between;gap:20px}.report-meta,.quality-note,.report-image-caption{font-size:11px;color:#666}.evidence-badge{font-size:12px;color:#31556f}.report-section{margin-top:25px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #ddd;padding:9px;text-align:left}th{background:#f4f5f6}.report-scene{width:100%;max-height:450px;object-fit:contain;background:#0b141c}li{margin-bottom:8px}a{color:#0071d0}footer{margin-top:30px;border-top:1px solid #ddd;padding-top:18px;font-size:11px;color:#666}@media print{.report-section{break-inside:avoid}}</style><header><div><h1>SEM 样品磁场分析</h1><p>样品快照与模型条件：${esc(a.sample.code)} / v${a.sample.revision}</p></div><img class="logo" src="${logo}" alt="Thermo Fisher Scientific"></header>${reportHTML(a)}<section class="report-section"><h3>实验反馈（用户录入）</h3><p>${esc(STATUS[feedback.status])}</p><p>${esc(feedback.note||'尚未记录实验反馈。')}</p><p>${esc(feedback.source||'')}</p></section><section class="report-section"><h3>方法参考</h3><ol>${REFERENCES.map(r=>`<li><a href="${r.url}">${esc(r.title)}</a>：${esc(r.note)}</li>`).join('')}</ol></section><footer>SEM Field Lab ${VERSION} · 分析 ${esc(a.id)} · 样品指纹 ${esc(a.sampleFingerprint)}<br>模型推断、用户实验记录与实际仪器验证分别保留。本报告未进行独立仪器标定。</footer></html>`;download(new Blob([text],{type:'text/html;charset=utf-8'}),safeName(a.sample.code)+'-SEM分析报告.html');}
+function exportMarkdown(){if(!lastAnalysis)return;const a=lastAnalysis,c=a.conclusion;const lines=[`# ${a.sample.name} · SEM 分析`,`${a.sample.code} / 样品 v${a.sample.revision} / ${date(a.createdAt)}`,`证据等级：${c.grade}`,'','## 结论',...c.findings.map(t=>'- '+t),'','## 实验指导',...c.guidance.map(t=>'- '+t),'','## 条件比较','|WD / mm|入口漏磁 / mT|偏移 / µm|Δk / m⁻¹|','|---:|---:|---:|---:|',...a.engine.basis.comparison.map(r=>`|${r.wd_mm}|${fmt(r.B_at_entrance_mT)}|${fmt(r.shift_um)}|${fmt(r.astig_per_m)}|`),'','## 限制',...c.limits.map(t=>'- '+t),'','## 实验反馈（用户录入）',STATUS[a.feedback?.status||'pending'],a.feedback?.note||'尚未核对',a.feedback?.source||'','## 参考',...REFERENCES.map(r=>`- [${r.title}](${r.url})：${r.note}`),'',`模型 ${a.engine.modelVersion}；样品指纹 ${a.sampleFingerprint}；应用 ${VERSION}`];download(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}),safeName(a.sample.code)+'-SEM分析.md');}
+function validateSample(p){
+ if(!p||typeof p!=='object'||p.schemaVersion!==1)throw new Error('不支持的样品接口版本。');
+ if(typeof p.id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(p.id)||typeof p.name!=='string'||!p.name.trim()||typeof p.code!=='string'||!p.geometry||!p.magnetics||!p.assumptions||!p.experiment)throw new Error('样品基本字段不完整或内部编号无效。');
+ if(!['cuboid','approximate'].includes(p.geometry.kind)||!Array.isArray(p.geometry.dimensions_mm)||p.geometry.dimensions_mm.length!==3||p.geometry.dimensions_mm.some(x=>x!==null&&(!finite(x)||x<.1||x>50)))throw new Error('样品形状或尺寸字段无效。');
+ if(!FACE[p.magnetics.northFace]||!['unknown','pair','multiple'].includes(p.magnetics.poleStatus)||!['unknown','measured'].includes(p.magnetics.fieldStatus)||!Array.isArray(p.magnetics.measurements)||p.magnetics.measurements.length>30)throw new Error('磁极或测点字段无效。');
+ for(const m of p.magnetics.measurements)if(!m||!Array.isArray(m.position_mm)||m.position_mm.length!==3||m.position_mm.some(x=>x!==null&&!finite(x))||!Array.isArray(m.values)||m.values.length!==3||m.values.some(x=>x!==null&&!finite(x))||!['magnitude','x','y','z','vector'].includes(m.kind)||!['mT','uT','G'].includes(m.unit))throw new Error('导入的测点格式无效。');
+ for(const m of p.magnetics.measurements)if(typeof m.id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(m.id)||(m.source!==undefined&&typeof m.source!=='string'))throw new Error('导入的测点编号或来源格式无效。');
+ if(p.geometry.sketch&&(!/^data:image\/(png|jpeg|webp);base64,/.test(p.geometry.sketch.data)||p.geometry.sketch.data.length>1500000))throw new Error('示意图应为不超过约 1 MB 的内嵌 PNG/JPEG/WebP。');
+ if(![5,10,20,30].includes(p.experiment.energy_keV)||!['unknown','field-free','immersion'].includes(p.experiment.lensMode))throw new Error('实验条件字段无效。');
+ for(const v of [p.name,p.code,p.material,p.geometry.description,p.magnetics.poleNotes,p.experiment.instrument,p.experiment.operator,p.experiment.observations])if(v!==undefined&&typeof v!=='string')throw new Error('描述字段应为文本。');
+ return true;
+}
+function importBundle(data){
+ if(data?.format!=='sem-field-lab'||data.schemaVersion!==1||!Array.isArray(data.samples)||!data.samples.length||data.samples.length>200||!Array.isArray(data.knowledge||[])||(data.knowledge||[]).length>500)throw new Error('请导入本软件导出的样品或备份 JSON。');
+ data.samples.forEach(validateSample);
+ const records=data.knowledge||[];for(const r of records){if(!r||typeof r.id!=='string'||!r.sample||!r.engine||!Array.isArray(r.engine.records)||r.engine.records.length>200||!r.conclusion||!Array.isArray(r.conclusion.findings)||!Array.isArray(r.conclusion.guidance)||!Array.isArray(r.conclusion.limits)||!r.feedback||!STATUS[r.feedback.status]||typeof r.feedback.note!=='string'||!Array.isArray(r.tags))throw new Error('知识记录字段不完整。');validateSample(r.sample);if(r.engine.image&&(!/^data:image\/(webp|png|jpeg);base64,/.test(r.engine.image)||r.engine.image.length>2000000))throw new Error('知识记录图片格式无效。');if(!r.engine.basis||!Array.isArray(r.engine.basis.comparison)||r.engine.basis.comparison.length!==3||!['flatZ','sideX','flatX'].includes(r.engine.basis.state?.pose))throw new Error('知识记录的计算条件不完整。');
+  const s=r.engine.basis.state;if(![5,10,20,30].includes(s.energy_keV)||![2,5,10].includes(s.wd_mm)||![1,-1].includes(s.polarity)||![s.tx,s.ty,s.J_mT].every(finite)||Math.abs(s.tx)>.85||Math.abs(s.ty)>.85)throw new Error('知识记录的试验条件无效。');
+  for(const row of [...r.engine.records,...r.engine.basis.comparison]){if(![2,5,10].includes(row.wd_mm)||typeof row.ray_ok!=='boolean'||typeof row.astig_ok!=='boolean'||[row.B_at_50um_mT,row.B_at_entrance_mT,row.shift_um,row.angle_mrad,row.astig_per_m].some(v=>v!==null&&!finite(v)))throw new Error('知识记录的计算数值无效。');if(row.pose&&!POSE[row.pose])throw new Error('知识记录摆放无效。');if(row.position&&!POSITION[row.position])throw new Error('知识记录位置无效。');}
+ }
+ const imported=clone(data),idMap=new Map();imported.knowledge=imported.knowledge||[];let added=0,knowledgeAdded=0;
+ for(const p of imported.samples){const existing=store.samples.find(x=>x.id===p.id);if(existing&&hash(existing)===hash(p)){idMap.set(p.id,p.id);continue;}const oldId=p.id;if(existing){p.id=uid('sample');p.name+='（导入副本）';p.importedFromId=oldId;}idMap.set(oldId,p.id);p.revision=Math.max(1,Number(p.revision)||1);p.createdAt=p.createdAt||now();p.updatedAt=now();p.committedFingerprint=hash(semanticSample(p));store.samples.push(p);added++;}
+ for(const r of imported.knowledge){const existing=store.knowledge.find(x=>x.id===r.id);if(existing&&hash(existing)===hash(r))continue;if(existing)r.id=uid('analysis');store.knowledge.push(r);knowledgeAdded++;}
+ if(imported.samples[0])store.selectedId=idMap.get(imported.samples[0].id)||imported.samples[0].id;lastAnalysis=null;viewingRecordId=null;appliedKey=null;lastSnapshot=null;persist();renderProfile();renderKnowledge();showStep(1);toast(`已导入 ${added} 份样品与 ${knowledgeAdded} 条知识记录；原有档案保留。`);
+}
+function exportSample(){commit();const p=clone(current());jsonDownload({format:'sem-field-lab',schemaVersion:1,units:{geometry:'mm',field:'mT (measurements retain their declared units)'},coordinateSystem:{origin:'top-face-center',z:'outward from top face',sampleExtends:'negative-z'},samples:[p],knowledge:store.knowledge.filter(r=>r.sample.id===p.id)},safeName(p.code)+'-样品档案.json');}
+function backup(){commit();jsonDownload({...clone(store),exportedAt:now(),appVersion:VERSION},'SEM-Field-Lab-备份.json');}
+async function uploadSketch(file){if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10e6){toast('请使用不超过 10 MB 的 PNG/JPEG/WebP。',true);return;}const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const factor=Math.min(1,1200/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*factor);canvas.height=Math.round(img.height*factor);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const data=canvas.toDataURL('image/webp',.78);if(data.length>1500000)throw new Error('图像仍较大，请缩小后上传。');current().geometry.sketch={name:file.name,data,originalType:file.type,coordinateNotes:'请以用户图中标注为准'};meaningfulChange();renderProfile();toast('示意图已加入本地样品档案。');}catch(error){toast(error.message||'图像未能读取。',true);}finally{URL.revokeObjectURL(url);$('sketchFile').value='';}}
+// Persisted state is validated before use, rather than treated as trusted script input.
+try{const raw=localStorage.getItem(KEY);store=raw?JSON.parse(raw):newStore();if(store.format!=='sem-field-lab'||store.schemaVersion!==1||!Array.isArray(store.samples)||!store.samples.length||!Array.isArray(store.knowledge))throw new Error('Invalid store');store.samples.forEach(validateSample);if(!store.samples.some(p=>p.id===store.selectedId))store.selectedId=store.samples[0].id;}catch(error){store=newStore();$('storageState').textContent='已打开新的本地草稿';}
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();goVisual();});
+$('profileForm').addEventListener('input',e=>{const el=e.target,p=current();if(el.matches('[data-bind]')){setPath(p,el.dataset.bind,el.type==='number'||el.hasAttribute('data-number')?number(el.value):el.value);meaningfulChange();}else if(el.matches('[data-dimension]')){p.geometry.dimensions_mm[Number(el.dataset.dimension)]=number(el.value);meaningfulChange();}else if(el.closest('[data-measurement]')){const m=p.magnetics.measurements.find(m=>m.id===el.closest('[data-measurement]').dataset.measurement);if(el.hasAttribute('data-m-position'))m.position_mm[Number(el.dataset.mPosition)]=number(el.value);if(el.hasAttribute('data-m-value'))m.values[Number(el.dataset.mValue)]=number(el.value);if(el.hasAttribute('data-m-source'))m.source=el.value;if(el.hasAttribute('data-m-date'))m.measuredAt=el.value;meaningfulChange();}});
+$('profileForm').addEventListener('change',e=>{const el=e.target,p=current();if(el.matches('select[data-bind]')){setPath(p,el.dataset.bind,el.hasAttribute('data-number')?Number(el.value):el.value);if(el.id==='fieldStatus'&&el.value==='measured'&&!p.magnetics.measurements.length){p.magnetics.measurements.push(measurement());renderMeasurements();}meaningfulChange();}else if(el.matches('[data-m-kind],[data-m-unit]')){const m=p.magnetics.measurements.find(m=>m.id===el.closest('[data-measurement]').dataset.measurement);if(el.hasAttribute('data-m-kind'))m.kind=el.value;else m.unit=el.value;meaningfulChange();renderMeasurements();}});
+$('measurements').addEventListener('click',e=>{const b=e.target.closest('[data-remove-measurement]');if(b){current().magnetics.measurements=current().magnetics.measurements.filter(m=>m.id!==b.dataset.removeMeasurement);meaningfulChange();renderMeasurements();}});
+$('addMeasurement').addEventListener('click',()=>{if(current().magnetics.measurements.length>=30){toast('每份档案最多 30 个测点。',true);return;}current().magnetics.measurements.push(measurement());meaningfulChange();renderMeasurements();});
+$('sampleList').addEventListener('click',e=>{const b=e.target.closest('[data-sample]');if(b)chooseSample(b.dataset.sample);});
+$('newSample').addEventListener('click',()=>{commit();const p=makeSample();store.samples.push(p);store.selectedId=p.id;lastAnalysis=null;lastSnapshot=null;appliedKey=null;viewingRecordId=null;persist();renderProfile();showStep(1);});
+for(const id of ['goVisualTop'])$(id).addEventListener('click',goVisual);$('saveProfile').addEventListener('click',()=>{commit();toast('样品档案已保存。');});$('backProfile').addEventListener('click',()=>{renderProfile();showStep(1);});
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.step);if(n===1){renderProfile();showStep(1);}else if(n===2)goVisual();else{showStep(3);renderAnalysis();renderKnowledge();}}));
+for(const id of ['analyzeBtn','regenerateBtn','startAnalysis'])$(id).addEventListener('click',startAnalysis);
+$('simEnergy').addEventListener('change',e=>{const value=Number(e.target.value);if(lastAnalysis)lastAnalysis.stale=true;send('energy',{value});});
+window.addEventListener('message',e=>{
+ if(e.source!==$('engine').contentWindow||e.data?.channel!=='sem-field-lab')return;const m=e.data;
+ if(m.type==='ready'){engineReady=true;if(pendingModel){send('apply',{profile:pendingModel});pendingModel=null;}}
+ else if(m.type==='height')$('engine').style.height=Math.max(700,Math.min(3800,Number(m.height)||1180))+'px';
+ else if(m.type==='snapshot'){lastSnapshot=m.snapshot;$('simEnergy').value=m.snapshot.state.energy_keV;$('engineState').textContent=`WD ${m.snapshot.state.wd_mm} mm · ${POSE[m.snapshot.state.pose]} · ${m.snapshot.state.energy_keV} keV`;if(lastAnalysis&&!viewingRecordId&&lastAnalysis.engine.basis.signature!==m.snapshot.signature){lastAnalysis.stale=true;$('staleNotice').hidden=false;$('archiveAnalysis').disabled=true;}}
+ else if(m.type==='progress'&&m.requestId===requestId)$('analysisProgress').textContent=`正在比较样品摆放与位置：${m.done} / ${m.total} 组条件`;
+ else if(m.type==='analysis'&&m.requestId===requestId){setBusy(false);if(!analysisProfile||hash(current())!==hash(analysisProfile)||m.basis.sampleId!==analysisProfile.id||m.basis.sampleRevision!==analysisProfile.revision){toast('分析期间样品档案发生变化，请重新分析。',true);return;}const p=analysisProfile;lastAnalysis={id:uid('analysis'),schemaVersion:1,appVersion:VERSION,createdAt:now(),updatedAt:now(),sample:p,sampleFingerprint:hash(p),engine:{basis:m.basis,records:m.records,image:m.image,modelVersion:m.modelVersion},feedback:{status:'pending',note:'',source:'',sourceType:'user-entered'},tags:[],stale:false};lastAnalysis.conclusion=makeConclusions(lastAnalysis);viewingRecordId=null;renderAnalysis();renderKnowledge();showStep(3);toast('已生成条件比较与实验指导。');}
+ else if(m.type==='error'){setBusy(false);toast(m.message||'模型未能完成计算。',true);}
+});
+$('archiveAnalysis').addEventListener('click',archive);$('knowledgeSearch').addEventListener('input',renderKnowledge);$('knowledgeList').addEventListener('click',e=>{const b=e.target.closest('[data-view-record]');if(!b)return;const r=store.knowledge.find(r=>r.id===b.dataset.viewRecord);if(r){lastAnalysis=clone(r);lastAnalysis.stale=false;viewingRecordId=r.id;renderAnalysis();showStep(3);}});
+$('exportReport').addEventListener('click',exportReport);$('exportMarkdown').addEventListener('click',exportMarkdown);$('printReport').addEventListener('click',()=>window.print());
+$('exportSample').addEventListener('click',exportSample);$('backupBtn').addEventListener('click',backup);$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>20e6)throw new Error('备份超过 20 MB，请拆分样品后导入。');importBundle(JSON.parse(await f.text()));}catch(error){toast('导入未完成：'+error.message,true);}finally{e.target.value='';}});
+$('sketchFile').addEventListener('change',e=>uploadSketch(e.target.files[0]));$('removeSketch').addEventListener('click',()=>{current().geometry.sketch=null;meaningfulChange();renderProfile();});
+for(const id of ['referencesBtn'])$(id).addEventListener('click',()=>$('referenceDialog').showModal());$('closeReferences').addEventListener('click',()=>$('referenceDialog').close());$('referenceLinks').innerHTML='<ol>'+REFERENCES.map(r=>`<li><a href="${r.url}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>：${esc(r.note)}</li>`).join('')+'</ol>';
+$('schemaBtn').addEventListener('click',()=>{const sample=makeSample();sample.name='请填写样品名称';jsonDownload({format:'sem-field-lab',schemaVersion:1,coordinateSystem:{origin:'top-face-center',axes:'right-handed x/y on top, z outward',sampleExtends:'negative-z'},units:{geometry:'mm',measurementUnits:['mT','uT','G']},samples:[sample],knowledge:[]},'SEM-样品接口模板.json');});
+window.SEMApp={version:VERSION,getStore:()=>clone(store),getCurrent:()=>clone(current()),getAnalysis:()=>lastAnalysis?clone(lastAnalysis):null,getSnapshot:()=>lastSnapshot?clone(lastSnapshot):null,derive,validateSample,importBundle,goVisual,startAnalysis,showStep,download,exportReport,exportMarkdown,backup};
+renderProfile();renderKnowledge();
+$('mobileImport').addEventListener('click',()=>{document.querySelector('.mobile-tools').open=false;$('importFile').click();});
+$('mobileBackup').addEventListener('click',()=>{document.querySelector('.mobile-tools').open=false;backup();});
+$('mobileReferences').addEventListener('click',()=>{document.querySelector('.mobile-tools').open=false;$('referenceDialog').showModal();});
+})();
+</script>
+</body></html>

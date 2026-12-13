@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>SEM 磁场与束路观察台</title>
+<style>
+:root{--bg:#0b1117;--panel:#111b24;--panel2:#15212c;--line:#293a47;--ink:#e7edf2;--muted:#96aab9;--cyan:#73d9e2;--amber:#edba74;--blue:#88abf0;--radius:12px;--mono:Consolas,"SFMono-Regular",monospace;--sans:"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 var(--sans)}button,input,select{font:inherit}button,input,select,summary{outline-offset:4px}button{cursor:pointer;color:inherit}a{color:var(--cyan);text-underline-offset:3px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--cyan)}button:disabled{cursor:default;opacity:.5}button{touch-action:manipulation}header{max-width:1740px;margin:auto;padding:27px 30px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font:11px/1.5 var(--mono);letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:8px}.mark{display:inline-block;width:14px;height:14px;border:1px solid var(--cyan);transform:rotate(30deg)}h1{font-size:clamp(22px,2.2vw,30px);font-weight:580;line-height:1.25;margin:8px 0 7px;letter-spacing:.025em}header p{margin:0;color:var(--muted);font-size:12px}.header-actions{display:flex;align-items:center;gap:12px}.badge{font-size:11px;padding:5px 9px;border:1px solid #4e4536;background:#29251f;color:var(--amber);border-radius:5px;white-space:nowrap}.quiet-btn{padding:8px 12px;border:1px solid var(--line);background:transparent;border-radius:6px;font-size:12px}.quiet-btn:hover{border-color:#5a8198;background:#15232d}main{max-width:1740px;padding:0 30px 24px;margin:auto}.workbench{display:grid;grid-template-columns:252px minmax(460px,1fr) 288px;gap:17px;align-items:start}.controls,.side,.viewport-panel,.comparison{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.controls{padding:19px 18px}.section-label{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;margin:0 0 11px}.step{font:10px var(--mono);color:#668397;letter-spacing:.08em}.control-group+.control-group{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.segmented{display:flex;gap:5px}.segmented button{flex:1;border:1px solid var(--line);border-radius:6px;background:#0c151d;padding:8px 3px;transition:background .12s,border-color .12s;font-family:var(--mono);font-size:13px;white-space:nowrap}.segmented button[aria-pressed=true]{background:#16333e;border-color:#4c8994;color:#b3f4f6}.segmented button:hover{border-color:#55788b}.help{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.6}.tiny{font-size:10px;color:var(--muted)}select,input[type=number]{width:100%;padding:8px 9px;color:var(--ink);background:#0c151d;border:1px solid var(--line);border-radius:6px}select{font-size:12px}input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer;margin:7px 0 1px}.field-entry{display:flex;align-items:center;gap:8px}.field-entry input{font:19px var(--mono);padding:7px 10px}.unit{color:var(--muted);font:12px var(--mono)}.presets{display:flex;gap:5px;margin-top:8px}.presets button{flex:1;padding:4px 0;background:#15212b;border:1px solid var(--line);border-radius:4px;font:10px var(--mono)}.presets button[aria-pressed=true]{color:var(--amber);border-color:#746046}.error{font-size:11px;color:#ffad91;min-height:0;margin:5px 0 0}.pose-note{font-size:10px;color:var(--muted);min-height:30px;margin:7px 0}.mini-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;font-size:11px}.mini-row output{font-family:var(--mono);color:var(--cyan)}.switches{display:grid;gap:9px;font-size:12px}.switches label{display:flex;gap:8px;align-items:center;cursor:pointer}.switches input{accent-color:var(--cyan);width:14px;height:14px;margin:0}.energy-row{display:flex;align-items:center;gap:15px;margin-top:12px}.energy-row label{font-size:11px;white-space:nowrap}.energy-row select{padding:5px 7px}.stage-controls{margin-top:10px}.viewport-panel{overflow:hidden}.viewport-top{padding:13px 17px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line)}.viewport-top strong{font-size:12px;font-weight:500}.viewport-top span{color:var(--muted);font-size:10px}.canvas-wrap{height:590px;position:relative;overflow:hidden;background:#0b141c}.canvas-wrap canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}.canvas-wrap canvas:active{cursor:grabbing}.scene-status{position:absolute;left:16px;top:13px;pointer-events:none;color:#a7c1d2;font:10px var(--mono);line-height:1.8}.scene-status b{color:var(--cyan);font-size:12px;font-weight:400}.view-buttons{position:absolute;right:12px;top:12px;display:flex;gap:5px;flex-wrap:wrap;max-width:180px;justify-content:flex-end}.view-buttons button{padding:5px 8px;font-size:10px;background:#15232ce8;border:1px solid #324653;border-radius:4px}.legend-box{position:absolute;left:16px;bottom:15px;pointer-events:none;color:var(--muted);font-size:10px;max-width:235px}.color-ramp{height:5px;width:200px;max-width:100%;background:linear-gradient(90deg,#183342,#237c97,#65c2b1,#e0cf75,#f39d63);margin:6px 0 3px;border-radius:3px}.ramp-ticks{display:flex;justify-content:space-between;font:10px var(--mono)}.beam-legend{display:flex;gap:13px;margin-top:9px;color:#a6bbc9;align-items:center}.beam-legend i{display:inline-block;width:17px;height:2px;vertical-align:middle;margin-right:4px;background:var(--cyan)}.beam-legend i.actual{background:var(--amber)}.canvas-note{padding:11px 16px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}.center{min-width:0}.comparison{margin-top:15px;overflow:hidden}.comparison-heading{display:flex;align-items:baseline;justify-content:space-between;padding:12px 15px 8px;gap:14px}.comparison-heading h2{font-weight:500;font-size:12px;margin:0}.comparison-heading span{font-size:10px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:11px}th{font-weight:400;color:var(--muted);font-size:10px;text-align:right;vertical-align:bottom;line-height:1.45;padding:6px 12px 9px}th:first-child,td:first-child{text-align:left}td{padding:9px 12px;text-align:right;font:12px var(--mono);border-top:1px solid #22323e}tr.active td{color:#b7f0f1;background:#15303a}tr[data-wd]{cursor:pointer}tr[data-wd]:hover td{background:#1a303d}.table-foot{font-size:10px;padding:8px 14px 12px;margin:0;color:var(--muted)}.side{padding:17px 16px}.side h2{margin:0;font-weight:500;font-size:12px}.map-wrap{width:100%;aspect-ratio:1;position:relative;margin-top:12px}.map-wrap canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}.map-caption{font-size:10px;color:var(--muted);margin:6px 0 0}.readouts{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.datum{display:flex;align-items:baseline;justify-content:space-between;margin:12px 0;gap:10px}.datum dt{font-size:11px;color:var(--muted)}.datum dd{margin:0;font:17px var(--mono);white-space:nowrap}.datum dd small{font-size:10px;color:var(--muted);margin-left:4px}.datum.featured dd{color:var(--amber)}.datum small.subunit{display:block;font:10px var(--mono);color:var(--muted);text-align:right;margin-top:2px}.profile{border-top:1px solid var(--line);padding-top:16px;margin-top:17px}.profile canvas{width:100%;height:140px;display:block}.profile h3{font-size:11px;font-weight:500;margin:0 0 7px}.insight{font-size:11px;color:#a9bbc7;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);line-height:1.75}.insight strong{color:var(--ink);font-weight:500}.model-strip{display:flex;gap:16px;justify-content:space-between;align-items:start;border-top:1px solid var(--line);color:var(--muted);margin-top:20px;padding-top:14px;font-size:11px}.model-strip p{margin:0;max-width:1000px}.model-strip b{color:#b6c8d4;font-weight:500}.model-strip span{font:10px var(--mono);white-space:nowrap}.status-line{min-height:16px;color:#8ab1be;font-size:10px;margin-top:9px}.dialog{width:min(850px,95vw);max-height:90vh;background:#111c26;color:var(--ink);border:1px solid #3a5363;border-radius:12px;padding:0;box-shadow:0 25px 100px #0009}.dialog::backdrop{background:#02080dbc;backdrop-filter:blur(3px)}.dialog-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.dialog h2{font-size:19px;margin:0;font-weight:500}.dialog-content{padding:0 24px 24px;font-size:12px;line-height:1.85}.dialog h3{font-size:14px;font-weight:500;color:var(--cyan);margin:22px 0 8px}.dialog p{color:#b3c3cf}.dialog table td{font:11px/1.65 var(--sans);vertical-align:top;text-align:left}.dialog table th{text-align:left}.dialog ol{padding-left:20px;color:#b3c3cf}.dialog li{margin:12px 0}.dialog .unit-equation{padding:10px 12px;background:#0a141d;font:14px/1.8 var(--mono);border-left:2px solid var(--cyan)}.export-row{display:flex;gap:7px;margin-top:10px}.export-row button{flex:1;padding:6px 2px;font-size:10px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1600px){.workbench{grid-template-columns:268px minmax(540px,1fr) 306px}.canvas-wrap{height:650px}}
+@media(max-width:1250px){header,main{padding-left:20px;padding-right:20px}.workbench{grid-template-columns:238px minmax(420px,1fr);gap:14px}.side{grid-column:1/-1;display:grid;grid-template-columns:220px 1fr 1fr;gap:23px;align-items:start}.side .readouts{margin:0;border:0;padding:0}.side .profile{margin:0;border:0;padding:0}.side .insight{grid-column:2/-1;margin:0}.map-wrap{max-width:210px}.side>section:first-child{grid-row:1/3}.canvas-wrap{height:600px}.header-actions .badge{display:none}}
+@media(max-width:760px){header{padding:20px 15px 16px;align-items:flex-start;gap:10px}header p{max-width:260px;font-size:10px}.eyebrow{font-size:9px}h1{font-size:23px}.header-actions{padding-top:20px}.header-actions button{padding:6px 8px;font-size:10px;white-space:nowrap}main{padding:0 12px 20px}.workbench{display:flex;flex-direction:column;gap:12px}.controls,.center,.side{width:100%}.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:16px}.control-group+.control-group{margin:0;padding:0;border:0}.control-group{padding-bottom:16px!important}.control-group:nth-child(n+3){padding-top:14px!important;border-top:1px solid var(--line)}.control-group:last-child{grid-column:1/-1;padding-bottom:0!important}.switches{grid-template-columns:1fr 1fr}.pose-note{min-height:0}.help{font-size:10px}.control-group .section-label{font-size:11px}.canvas-wrap{height:490px}.viewport-top{padding:10px 12px}.viewport-top span{max-width:135px;text-align:right;font-size:9px}.scene-status{left:10px;top:10px;font-size:9px}.view-buttons{right:8px;top:9px;max-width:160px}.view-buttons button{font-size:9px;padding:4px 6px}.side{display:grid;grid-template-columns:minmax(130px,1fr) minmax(140px,1fr);gap:15px;padding:14px}.side>section:first-child{grid-row:auto}.side .profile{grid-column:1/-1}.side .insight{grid-column:1/-1}.profile canvas{height:135px}.datum{margin:9px 0;display:block}.datum dt{font-size:10px}.datum dd{font-size:16px}.datum small.subunit{text-align:left;display:inline-block;margin-left:6px}.map-caption{font-size:9px}.map-wrap{margin-top:8px}.model-strip{display:block;margin-top:15px}.model-strip span{display:block;margin-top:8px}.comparison-heading span{max-width:120px;font-size:9px}.table-foot{font-size:9px}th{padding:6px 8px;font-size:9px}td{padding:8px;font-size:11px}.dialog-head{padding:16px}.dialog h2{font-size:17px}.dialog-content{padding:0 16px 18px}.legend-box{left:10px;bottom:12px;font-size:9px}.color-ramp{width:160px}.ramp-ticks{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>header,.model-strip{display:none!important}main{max-width:none;padding:12px;margin:0}.control-group:has(#bref){display:none!important}*{border-radius:0!important;box-shadow:none!important}.controls{padding:15px}.workbench{grid-template-columns:224px minmax(400px,1fr) 270px;gap:12px}.canvas-wrap{height:580px}@media(max-width:1170px){.workbench{grid-template-columns:224px minmax(390px,1fr)}.side{grid-column:1/-1}}@media(max-width:760px){main{padding:8px}.workbench{display:flex}.canvas-wrap{height:490px}}</style></head>
+<body>
+<header>
+ <div><div class="eyebrow"><i class="mark" aria-hidden="true"></i> SEM · STRAY FIELD LAB</div><h1>磁场与束路观察台</h1><p>看清工作距离、样品摆放与观察位置之间的关系。</p></div>
+ <div class="header-actions"><span class="badge">示例参数 · 未按实物标定</span><button class="quiet-btn" id="researchBtn">文献与单位 ↗</button></div>
+</header>
+<main>
+<div class="workbench">
+ <aside class="controls" aria-label="模型参数">
+  <section class="control-group"><h2 class="section-label">工作距离 WD <span class="step">01 / GEOMETRY</span></h2><div class="segmented" id="wdButtons" role="group" aria-label="工作距离"><button data-wd="10" aria-pressed="true">10 mm</button><button data-wd="5" aria-pressed="false">5 mm</button><button data-wd="2" aria-pressed="false">2 mm</button></div><p class="help">极靴底面至样品顶面。三种 WD 的读数同时列在视图下方。</p></section>
+  <section class="control-group"><h2 class="section-label"><label for="pose">块体摆放与充磁</label><span class="step">02 / SAMPLE</span></h2><select id="pose"><option value="flatZ">大面朝上 · 沿厚度充磁</option><option value="sideX">侧面朝上 · 原样品侧翻 90°</option><option value="flatX">大面朝上 · 另一种面内充磁</option></select><p class="pose-note" id="poseNote"></p><button class="quiet-btn" id="flip" aria-pressed="false" style="width:100%;padding:5px">N / S 极性反转</button></section>
+  <section class="control-group"><h2 class="section-label"><label for="bref">样品参考漏磁 B<sub>ref</sub></label><span class="step">03 / FIELD</span></h2><div class="field-entry"><input id="bref" type="number" min="0" max="100" step="0.01" value="1" aria-describedby="bHelp bError"><span class="unit">mT</span></div><div class="presets" role="group" aria-label="参考漏磁示例"><button data-b="0.01">10 µT</button><button data-b="0.1">0.1 mT</button><button data-b="1" aria-pressed="true">1 mT</button><button data-b="10">10 mT</button></div><p id="bHelp" class="help">固定基准：原块大面中心上方 <b>1 mm</b>、沿厚度充磁时的 |B|。姿态切换保持同一磁化幅度。以上档位是探索参数，非实测范围。</p><p id="bError" class="error" role="alert"></p><div class="energy-row"><label for="energy">电子能量</label><select id="energy"><option value="5">5 keV</option><option value="10" selected>10 keV</option><option value="20">20 keV</option><option value="30">30 keV</option></select></div></section>
+  <section class="control-group"><h2 class="section-label">观察位置<span class="step">04 / TARGET</span></h2><div class="segmented" id="pointButtons" role="group" aria-label="观察位置"><button data-point="center">中心 C</button><button data-point="edge" aria-pressed="true">近边 E</button><button data-point="corner">近角 K</button></div><div class="stage-controls"><div class="mini-row"><label for="targetX">顶面 x</label><output id="targetXOut">4.00 mm</output></div><input id="targetX" type="range" min="-0.85" max="0.85" value="0.8" step="0.01"><div class="mini-row"><label for="targetY">顶面 y</label><output id="targetYOut">0.00 mm</output></div><input id="targetY" type="range" min="-0.85" max="0.85" value="0" step="0.01"></div><p class="help">也可点击右侧顶面图。移动观察点按移动样品台处理。</p></section>
+  <section class="control-group"><h2 class="section-label">显示图层<span class="step">VIEW</span></h2><div class="switches"><label><input id="showLines" type="checkbox" checked>样品磁力线</label><label><input id="showSlice" type="checkbox" checked>漏磁切面</label><label><input id="cutaway" type="checkbox" checked>镜筒剖视</label><label><input id="showBeam" type="checkbox" checked>电子束轨迹</label></div><div class="mini-row"><label for="gain">轨迹偏移显示</label><select id="gain" style="width:104px;padding:4px 6px"><option value="1">真实 ×1</option><option value="20" selected>放大 ×20</option><option value="100">放大 ×100</option></select></div><p class="tiny">放大只作用于偏移显示，数值始终是真实计算值。</p></section>
+ </aside>
+ <div class="center">
+  <section class="viewport-panel" aria-label="SEM 三维场景">
+   <div class="viewport-top"><strong>SEM COLUMN / SAMPLE</strong><span>拖动旋转 · 滚轮缩放 · 形体为示意</span></div>
+   <div class="canvas-wrap" id="sceneWrap"><canvas id="scene" role="img" aria-label="可旋转的 SEM 镜筒、块体样品、样品漏磁和电子束三维图"></canvas><div class="scene-status"><b id="sceneWD">WD 10 mm</b><br><span id="scenePose">SAMPLE 10 × 10 × 5 mm</span><br><span id="gainLabel">轨迹偏移 ×20 · 数值未放大</span></div><div class="view-buttons"><button id="viewIso">立体</button><button id="viewFront">正视</button><button id="viewTop">俯视</button><button id="resetView">复位</button></div><div class="legend-box"><div>样品漏磁 |B| · 对数色标 · WD 间固定</div><div class="color-ramp"></div><div class="ramp-ticks"><span id="legendMin">1 µT</span><span id="legendMid">0.1 mT</span><span id="legendMax">5 mT</span></div><div class="beam-legend"><span><i></i>无磁场束轴</span><span><i class="actual"></i>电子束</span></div></div></div>
+   <div class="canvas-note">物镜：场自由样品区近似。磁力线计算样品自身漏磁；镜筒、线圈与极靴为几何示意，未求解其磁场或磁响应。</div>
+  </section>
+  <section class="comparison" aria-label="三种工作距离比较"><div class="comparison-heading"><h2>同一观察点 · 三种 WD</h2><span>同一磁化幅度；点击行切换场景</span></div><table><thead><tr><th>WD</th><th>极靴面漏磁<br>|B| / mT</th><th>未补偿偏移<br>µm</th><th>像散分量 Δk<br>m⁻¹ · 模型</th></tr></thead><tbody id="wdTable"></tbody></table><p class="table-foot">Δk 是理想入口束的局部二重非对称指标，计算时已理想居中；不是仪器 Stig 读数，也不直接表示分辨率。</p></section>
+ </div>
+ <aside class="side" aria-label="观察点与磁场读数">
+  <section><h2>顶面漏磁分布 <span class="tiny">|B| · 距表面 50 µm</span></h2><div class="map-wrap"><canvas id="surface" role="img" aria-label="可点击选择观察点的样品顶面磁场分布"></canvas></div><div style="display:flex;align-items:center;gap:7px;font:9px var(--mono);color:var(--muted)"><span>0</span><i class="color-ramp" style="flex:1;margin:0;height:4px"></i><span id="mapMax">3.5 mT</span></div><p class="map-caption">本图线性色标，WD 间固定。十字为目标位置；C/E/K 为预设点。未补偿电子可能偏离目标。</p></section>
+  <section class="readouts"><h2>当前读数 <span class="tiny" id="energyCaption">10 keV</span></h2><dl><div class="datum featured"><dt>观察点附近 |B|<br><span class="tiny">顶面上方 50 µm</span></dt><dd id="surfaceB">—</dd></div><div class="datum"><dt>极靴入口 |B|<br><span class="tiny">仅样品贡献</span></dt><dd id="entranceB">—</dd></div><div class="datum"><dt>未补偿落点偏移</dt><dd id="deflection">—</dd></div><div class="datum"><dt>未补偿着陆偏角</dt><dd id="angle">—</dd></div></dl><p class="tiny" id="jValue"></p><div class="status-line" id="calcStatus" aria-live="polite"></div><div class="export-row"><button class="quiet-btn" id="saveImage">导出场景 PNG</button><button class="quiet-btn" id="saveData">导出参数与读数</button></div></section>
+  <section class="profile"><h3>无磁场束轴上的样品漏磁</h3><canvas id="profile" role="img" aria-label="样品漏磁随离面高度变化的剖面图"></canvas><p class="tiny">横轴：离面高度 / mm；青色 |B|，金色横向 B⊥。虚线标记 2、5、10 mm。</p></section>
+  <p class="insight"><strong>WD 改变的是相对位置和传播路径。</strong>固定磁化、孤立样品的 B 分布不随 WD 自动变化；实际极靴磁响应与浸没场需另建模型。</p>
+ </aside>
+</div>
+<footer class="model-strip"><p><b>10 × 10 × 5 mm 长方体 · 均匀固定磁化 · 解析漏磁 + 相对论洛伦兹轨迹</b><br>材料磁性未知，1 mT 只是待标定示例；不把材料 J、Br 或物镜内部场当作样品处 B。真实样品漏磁须在已知位置测量后替换。<button id="methodBtn" class="quiet-btn" style="margin-left:7px;padding:1px 7px;font-size:10px">模型与依据</button></p><span>OFFLINE / SINGLE FILE<br>2026-12-13 · v2</span></footer>
+</main>
+<dialog id="research" class="dialog" aria-labelledby="researchTitle"><div class="dialog-head"><h2 id="researchTitle">单位、量级与模型依据</h2><button id="closeResearch" class="quiet-btn">关闭 ×</button></div><div class="dialog-content">
+<h3>先区分磁场来源，再谈数值量级</h3><p>上一版把材料磁极化 J = μ₀M 放在主图标题中，容易被误读为样品区磁场 B。二者单位都可为 T，但物理含义不同；剩磁 Br、表面漏磁、物镜在样品处的场也不能混用。不能仅凭 10 × 10 × 5 mm 的外形，确定这个样品的漏磁。</p>
+<div class="unit-equation">1 T = 1,000 mT = 1,000,000 µT = 10,000 G<br>1 mT = 1,000 µT = 10 G</div>
+<table><thead><tr><th>讨论对象</th><th>查证结果 / 本页处理</th></tr></thead><tbody><tr><td>场自由型 SEM 的样品区</td><td>物镜设计使样品区处于无场或弱场。ZEISS 应用说明讨论了此模式，但没有给出可通用于所有机器的 µT/mT 实测值。本页只将物镜样品侧场设为 0 的近似，不声称整个镜筒没有磁场。</td></tr><tr><td>浸没式 SEM 的样品区</td><td>Knell 与 Plies 的 LVSEM 论文报告：WD 1 mm、200 eV 条件下，样品处约 106 mT = 0.106 T。它是特定装置实例，不能外推为当前 SEM 或 WD 2/5/10 mm 的数值。本页不将该值硬塞入物镜模型。</td></tr><tr><td>样品自身漏磁</td><td>取决于材料、磁畴、净磁化、形状与位置。这里用参考点 B 反推均匀 J；10 µT、0.1、1、10 mT 是探索档位，并非文献认定的本样品范围。</td></tr><tr><td>磁铁材料 J / Br</td><td>NIST 列明 J 是磁极化，B 是磁通密度。K&amp;J 的实例中 N42 的 Br 为 13,200 G，即 1.32 T；这是材料参数，不能读成镜筒或样品外部空间都有 1.32 T。</td></tr></tbody></table>
+<h3>本页实际计算什么</h3><p>均匀固定磁化、μr≈1 的孤立长方体，采用等效磁荷矩形面的解析角点公式计算外部 B；不是近场偶极子替代。参考点固定为原始 10 × 10 mm 大面中心上方 1 mm、沿厚度充磁状态。改变摆放或极性时，磁化幅度保持不变；改变参考漏磁时，整个解析场按幅度缩放。</p><p>电子轨迹从极靴底面沿轴向入射，求解恒定能量的相对论洛伦兹方程，未补偿偏移来自完整三维轨迹。像散指标使用目标处法向着陆的理想居中参考束，中心差分得到 A=∂r末/∂r入、B=∂r末/∂t入，取 P=B⁻¹A 的对称无迹部分；其特征值间距 Δk 仅用于该入口模型下比较二重非对称性。单纯偏转、旋转、圆对称散焦与像散并不等同。</p><p>未包含真实物镜/消像散器、极靴/样品台磁响应、磁畴、非线性反冲与退磁、减速电场、二次电子探测、实际扫描枢轴及仪器标定。镜筒展示全结构示意，轨迹只定量积分样品上方的最后一段；孔径内传播不在此模型中。斜率过大、轨迹越界或矩阵奇异时保留失效状态。</p><p>轨迹放大只改变图形显示，不修改计算读数。磁力线是 B 的切向积分曲线，<b>不是电子轨迹</b>；场自由近似也不意味磁性样品没有自身漏磁。</p>
+<h3>资料与适用范围</h3><ol>
+<li><a href="https://www.nist.gov/system/files/documents/pml/electromagnetics/magnetics/magnetic_units.pdf" target="_blank" rel="noopener noreferrer">NIST — Units for Magnetic Properties</a>：B、M、J 的区别与 G/T 换算。</li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/10782637/" target="_blank" rel="noopener noreferrer">Knell G., Plies E. (2000), Ultramicroscopy 81:123–127</a>：浸没式 LVSEM 的 106 mT 实例；DOI: 10.1016/S0304-3991(99)00182-5。摘要可核验，未声称读取付费全文。</li>
+<li><a href="https://asset-downloads.zeiss.com/catalogs/download/mic/f94ce54c-8846-4d3a-b0ed-1f4341be361c/EN_wp_Magnetic_Samples_Gemini_FE_SEM.pdf" target="_blank" rel="noopener noreferrer">ZEISS — How the Imaging of Magnetic Samples Benefit from Gemini Optics (2017)</a>：样品漏磁造成偏转、散焦和像散，及场自由 / 浸没物镜的区别；不提供本页默认 1 mT 的实测依据。</li>
+<li><a href="https://www.kjmagnetics.com/faq.asp" target="_blank" rel="noopener noreferrer">K&amp;J Magnetics — Magnet FAQ</a>：Br 与表面场的区别，以及 N42 的 Br 数值；仅用于材料参数与外部场的区分。</li>
+<li><a href="https://magpylib.readthedocs.io/en/stable/_pages/user_guide/guide_resources_01_physics.html" target="_blank" rel="noopener noreferrer">Magpylib — Physics and Computation</a>：均匀磁化长方体解析场的方法背景。本页没有加载外部脚本或 Magpylib。</li>
+</ol><p class="tiny">资料核对：2026-12-13。未将 TEM / STEM 的数 T 物镜场用作 SEM 样品区的依据。默认量级是可调假设，不是对实际样品的测量。</p><p id="validationText" class="tiny"></p>
+</div></dialog>
+<script>
+"use strict";
+/* All geometry uses mm; B uses mT; Lorentz integration converts by 1e-6. */
+const $=id=>document.getElementById(id);
+const state={wd:10,pose:"flatZ",bref:1,energy:10,polarity:1,tx:.8,ty:0,gain:20,lines:true,slice:true,cutaway:true,beam:true};
+const configs={flatZ:{d:[10,10,5],axis:2,name:"沿厚度充磁 · 平放",note:"顶面 10 × 10 mm，高 5 mm；M 沿束轴。"},sideX:{d:[5,10,10],axis:0,name:"原样品侧翻 90°",note:"同一磁铁侧翻：顶面 5 × 10 mm，高 10 mm；M 水平。"},flatX:{d:[10,10,5],axis:0,name:"沿面内充磁 · 平放",note:"另一种充磁方向；保持磁化幅度，不等同于前一磁铁在台面内旋转。"}};
+const camera={yaw:-.80,pitch:.38,zoom:1};
+let derived={},fieldLines=[],sliceTexture=null,surfaceTexture=null,pending=0,renderQueued=false,geometryKey="",lastCalcMs=0;
+const norm=v=>Math.hypot(...v),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function fieldRaw(point,d,axis,J=1){
+ const p=[point[0],point[1],point[2]+d[2]/2];
+ if(Math.abs(p[0])<d[0]/2-1e-9&&Math.abs(p[1])<d[1]/2-1e-9&&Math.abs(p[2])<d[2]/2-1e-9)return null;
+ if(J===0)return [0,0,0];
+ const other=[0,1,2].filter(a=>a!==axis),a=other[0],b=other[1],out=[0,0,0];
+ for(const face of [-1,1]){
+  let w=p[axis]-face*d[axis]/2;if(Math.abs(w)<1e-12)w=w<0?-1e-12:1e-12;
+  const val=[0,0,0];
+  for(const i of [-1,1]){const X=p[a]-i*d[a]/2;for(const j of [-1,1]){const Y=p[b]-j*d[b]/2,R=Math.hypot(X,Y,w),s=i*j;val[a]-=s*Math.asinh(Y/Math.hypot(X,w));val[b]-=s*Math.asinh(X/Math.hypot(Y,w));val[axis]+=s*Math.atan(X*Y/(w*R));}}
+  for(let k=0;k<3;k++)out[k]+=face*J/(4*Math.PI)*val[k];
+ }
+ return out;
+}
+const referenceFactor=norm(fieldRaw([0,0,1],[10,10,5],2,1));
+function field(p,options=state){const conf=configs[options.pose];return fieldRaw(p,conf.d,conf.axis,options.polarity*options.bref/referenceFactor);}
+function targetFor(options=state){const d=configs[options.pose].d;return [options.tx*d[0]/2,options.ty*d[1]/2];}
+function rho(energy){const e=1.602176634e-19,m=9.1093837139e-31,c=299792458,K=energy*1e3*e;return Math.sqrt(K*(K+2*m*c*c))/(e*c);}
+function deriv(z,v,options){const B=field([v[0],v[1],z],options);if(!B)return null;const [bx,by,bz]=B,tx=v[2],ty=v[3],g=Math.hypot(1,tx,ty),k=-1e-6/rho(options.energy);return [-tx,-ty,-k*g*((1+tx*tx)*by+ty*bz-tx*ty*bx),-k*g*(-(1+ty*ty)*bx-tx*bz+tx*ty*by)];}
+function rk4(z,v,h,options){const k1=deriv(z,v,options);if(!k1)return null;const k2=deriv(z+h/2,add(v,mul(k1,h/2)),options);if(!k2)return null;const k3=deriv(z+h/2,add(v,mul(k2,h/2)),options);if(!k3)return null;const k4=deriv(z+h,add(v,mul(k3,h)),options);if(!k4)return null;return v.map((x,i)=>x+h/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]));}
+function trace(start,z0,z1,options,steps=240,keep=false){
+ let v=start.slice(),z=z0;const lo=Math.min(z0,z1),hi=Math.max(z0,z1),forward=z0>z1,path=keep?[[v[0],v[1],z]]:[];
+ for(let n=0;n<steps;n++){const index=forward?steps-n-1:n+1,nextZ=lo+(hi-lo)*(index/steps)**3,h=nextZ-z,next=rk4(z,v,h,options);if(!next||!next.every(Number.isFinite)||Math.hypot(next[2],next[3])>1.7||Math.hypot(next[0],next[1])>Math.max(65,...configs[options.pose].d.map(x=>x*2)))return {ok:false,v,z,path,reason:"该单调 z 轨迹超过适用范围"};v=next;z=nextZ;if(keep&&n%2===1)path.push([v[0],v[1],z]);}
+ return {ok:true,v,z,path};
+}
+
+function astigMetric(options){
+ if(options.bref===0){const L=options.wd-.0001;return {ok:true,value:0,entry:[...targetFor(options),0,0],A:[[1,0],[0,1]],B:[[L,0],[0,L]]};}
+ const t=targetFor(options),lo=.0001,hi=options.wd,back=trace([...t,0,0],lo,hi,options);
+ if(!back.ok)return {ok:false,reason:back.reason};
+ const columns=[];for(let j=0;j<4;j++){const eps=j<2?Math.min(.0005,Math.min(...configs[options.pose].d)*.0001):2e-6,a=back.v.slice(),b=back.v.slice();a[j]+=eps;b[j]-=eps;const p=trace(a,hi,lo,options),q=trace(b,hi,lo,options);if(!p.ok||!q.ok)return {ok:false,reason:"局部束超出适用范围"};columns.push([(p.v[0]-q.v[0])/(2*eps),(p.v[1]-q.v[1])/(2*eps)]);}
+ const A=[[columns[0][0],columns[1][0]],[columns[0][1],columns[1][1]]],B=[[columns[2][0],columns[3][0]],[columns[2][1],columns[3][1]]];
+ const det=B[0][0]*B[1][1]-B[0][1]*B[1][0];if(Math.abs(det)<1e-8)return {ok:false,reason:"局部传输矩阵奇异"};
+ const inv=[[B[1][1]/det,-B[0][1]/det],[-B[1][0]/det,B[0][0]/det]],P=inv.map(row=>[row[0]*A[0][0]+row[1]*A[1][0],row[0]*A[0][1]+row[1]*A[1][1]]);
+ const difference=Math.hypot(P[0][0]-P[1][1],P[0][1]+P[1][0])*1000;
+ return {ok:true,value:difference<1e-7?0:difference,entry:back.v,A,B};
+}
+function calculate(options,keep=false){const t=targetFor(options),B0=field([...t,.05],options),Bwd=field([...t,options.wd],options),ray=trace([...t,0,0],options.wd,.0001,options,240,keep),dxy=[ray.v[0]-t[0],ray.v[1]-t[1]],metric=astigMetric(options);return {wd:options.wd,Bsurface:norm(B0),Bentrance:norm(Bwd),deflection:ray.ok?norm(dxy)*1000:null,angle:ray.ok?Math.atan(Math.hypot(ray.v[2],ray.v[3]))*1000:null,ray,metric};}
+const stops=[[0,[24,51,66]],[.25,[35,124,151]],[.5,[101,194,177]],[.75,[224,207,117]],[1,[243,157,99]]];
+function palette(t,alpha=1){t=clamp(t,0,1);let i=0;while(i<stops.length-2&&t>stops[i+1][0])i++;const a=stops[i],b=stops[i+1],q=(t-a[0])/(b[0]-a[0]),rgb=a[1].map((v,k)=>Math.round(v*(1-q)+b[1][k]*q));return alpha===1?`rgb(${rgb.join(",")})`:`rgba(${rgb.join(",")},${alpha})`;}
+function fieldColor(B,alpha=1){if(state.bref===0)return `rgba(45,72,87,${alpha})`;const lo=state.bref*.001,hi=state.bref*5;return palette((Math.log10(Math.max(B,lo))-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo)),alpha);}
+function tex(make,w,h){const can=document.createElement("canvas");can.width=w;can.height=h;const ctx=can.getContext("2d");make(ctx,w,h);return can;}
+function makeTextures(){
+ const d=configs[state.pose].d,t=targetFor(),N=68;
+ surfaceTexture=tex((ctx,w,h)=>{for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=(i+.5)/N*d[0]-d[0]/2,y=d[1]/2-(j+.5)/N*d[1],B=field([x,y,.05]);ctx.fillStyle=state.bref===0?palette(0):palette(norm(B)/(state.bref*3.5));ctx.fillRect(i*w/N,j*h/N,w/N+1,h/N+1);}},272,272);
+ sliceTexture=tex((ctx,w,h)=>{const nx=50,nz=48;for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=t[0]-13+(i+.5)/nx*26,z=.05+(1-(j+.5)/nz)*18;ctx.fillStyle=fieldColor(norm(field([x,t[1],z])),.54);ctx.fillRect(i*w/nx,j*h/nz,w/nx+1,h/nz+1);}},260,260);
+}
+function buildFieldLines(){
+ const conf=configs[state.pose],d=conf.d,axis=conf.axis,pol=state.polarity*(conf.sign||1),other=[0,1,2].filter(x=>x!==axis),lines=[];
+ if(state.bref===0)return [];
+ for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+  const seed=[0,0,-d[2]/2];seed[axis]+=(d[axis]/2+.07)*pol;seed[other[0]]+=(i/4-.5)*d[other[0]]*.82;seed[other[1]]+=(j/4-.5)*d[other[1]]*.82;
+  let p=seed,points=[seed],fields=[];
+  for(let n=0;n<440;n++){
+   const B=fieldRaw(p,d,axis,pol),len=B?norm(B):0;if(len<1e-9)break;
+   const step=.19+Math.min(norm([p[0],p[1],p[2]+d[2]/2]),20)*.012;
+   const mid=add(p,mul(B,step/(2*len))),Bmid=fieldRaw(mid,d,axis,pol);if(!Bmid)break;
+   const next=add(p,mul(Bmid,step/norm(Bmid)));if(!fieldRaw(next,d,axis,pol)||norm([next[0],next[1],next[2]+d[2]/2])>Math.max(25,...d.map(x=>x*1.7)))break;
+   fields.push(len);points.push(next);p=next;
+  }
+  if(points.length>8)lines.push({points,fields});
+ }
+ return lines;
+}
+function fmt(v,digits=3){if(v===null||v===undefined||!Number.isFinite(v))return "—";if(v===0)return "0";if(Math.abs(v)<.001)return v.toExponential(1);return Number(v.toPrecision(digits)).toString();}
+function fmtB(v){return v>=.1?`${fmt(v)} mT`:`${fmt(v*1000)} µT`;}
+function datumB(v){const unit=v>=.1?"mT":"µT",val=v>=.1?v:v*1000;return `${fmt(val)}<small>${unit}</small><small class="subunit">${fmt(v*10)} G</small>`;}
+function updateControls(){
+ const conf=configs[state.pose],t=targetFor();document.querySelectorAll("[data-wd]").forEach(b=>{if(b.tagName==="BUTTON")b.setAttribute("aria-pressed",String(Number(b.dataset.wd)===state.wd));});
+ document.querySelectorAll("[data-b]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.b)===state.bref)));
+ document.querySelectorAll("[data-point]").forEach(b=>{const p={center:[0,0],edge:[.8,0],corner:[.8,.8]}[b.dataset.point];b.setAttribute("aria-pressed",String(Math.abs(state.tx-p[0])<.001&&Math.abs(state.ty-p[1])<.001));});
+ $("targetX").value=state.tx;$("targetY").value=state.ty;$("targetXOut").textContent=t[0].toFixed(2)+" mm";$("targetYOut").textContent=t[1].toFixed(2)+" mm";
+ $("poseNote").textContent=conf.note;$("sceneWD").textContent=`WD ${state.wd} mm`;$("scenePose").textContent=`SAMPLE ${conf.d.join(" × ")} mm`;
+ $("gainLabel").textContent=state.gain===1?"电子束轨迹 · 真实空间比例":"轨迹偏移 ×"+state.gain+" · 数值未放大";
+ $("flip").setAttribute("aria-pressed",String(state.polarity<0));$("flip").textContent=state.polarity<0?"N / S 已反转 · 点击恢复":"N / S 极性反转";
+ $("legendMin").textContent=fmtB(state.bref*.001);$("legendMid").textContent=fmtB(state.bref*Math.sqrt(.005));$("legendMax").textContent=fmtB(state.bref*5);
+ $("mapMax").textContent=fmtB(state.bref*3.5);
+ $("energyCaption").textContent=`${state.energy} keV`;$("jValue").textContent=`对应固定 J = μ₀M：${fmt(state.bref/referenceFactor)} mT（材料参数，非空间 B）`;
+}
+function updateReadouts(){
+ const current=derived.comparison.find(r=>r.wd===state.wd);derived.current=current;
+ $("surfaceB").innerHTML=datumB(current.Bsurface);$("entranceB").innerHTML=datumB(current.Bentrance);
+ $("deflection").innerHTML=current.deflection===null?"超出范围":`${fmt(current.deflection)}<small>µm</small>`;
+ $("angle").innerHTML=current.angle===null?"—":`${fmt(current.angle)}<small>mrad</small>`;
+ $("calcStatus").textContent=current.ray.ok?`最后一段积分完成 · ${current.metric.ok?"局部传输有效":"局部传输超出范围"}`:"该轨迹超出单调 z 分支范围";
+ $("wdTable").innerHTML=derived.comparison.map(r=>`<tr data-wd="${r.wd}" class="${r.wd===state.wd?"active":""}" tabindex="0" aria-label="切换到 WD ${r.wd} mm"><td>${r.wd} mm</td><td>${fmt(r.Bentrance)}</td><td>${fmt(r.deflection)}</td><td>${r.metric.ok?fmt(r.metric.value):"超出范围"}</td></tr>`).join("");
+}
+function recalc(){
+ const start=performance.now();updateControls();const key=state.pose+"/"+state.polarity+"/"+(state.bref===0);
+ if(geometryKey!==key){fieldLines=buildFieldLines();geometryKey=key;}
+ makeTextures();derived.comparison=[10,5,2].map(wd=>calculate({...state,wd},true));updateReadouts();lastCalcMs=performance.now()-start;drawSurface();drawProfile();requestDraw();
+}
+function scheduleCalc(){clearTimeout(pending);pending=setTimeout(recalc,55);}
+function fitCanvas(canvas){const r=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,r.width),h=Math.max(1,r.height);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w,h,dpr};}
+function drawSurface(){
+ const {ctx,w,h}=fitCanvas($("surface")),pad=23,sz=Math.min(w,h)-pad*2,d=configs[state.pose].d,maxD=Math.max(d[0],d[1]),rw=sz*d[0]/maxD,rh=sz*d[1]/maxD,x=(w-rw)/2,y=(h-rh)/2;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#0b141c";ctx.fillRect(0,0,w,h);ctx.drawImage(surfaceTexture,x,y,rw,rh);ctx.strokeStyle="#71909f";ctx.lineWidth=.8;ctx.strokeRect(x,y,rw,rh);
+ ctx.font="10px Consolas,monospace";ctx.fillStyle="#a4b9c6";ctx.textAlign="center";ctx.fillText(`−${d[0]/2}`,x,h-5);ctx.fillText(`${d[0]/2} mm`,x+rw,h-5);ctx.textAlign="right";ctx.fillText(`${d[1]/2}`,x-3,y+5);ctx.fillText(`−${d[1]/2}`,x-3,y+rh);
+ const t=targetFor(),px=x+(t[0]/d[0]+.5)*rw,py=y+(.5-t[1]/d[1])*rh;
+ ctx.strokeStyle="#06151d";ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(px-8,py);ctx.lineTo(px+8,py);ctx.moveTo(px,py-8);ctx.lineTo(px,py+8);ctx.stroke();ctx.strokeStyle="#b5faff";ctx.lineWidth=1.7;ctx.stroke();
+ for(const [p,label]of [[[0,0],"C"],[[.8,0],"E"],[[.8,.8],"K"]]){const xx=x+(p[0]/2+.5)*rw,yy=y+(.5-p[1]/2)*rh;ctx.fillStyle="#d1eef1";ctx.textAlign="left";ctx.fillText(label,xx+4,yy-5);}
+ derived.mapRect={x,y,rw,rh,w,h};
+}
+function drawProfile(){
+ const {ctx,w,h}=fitCanvas($("profile")),t=targetFor(),pad={l:36,r:8,t:17,b:23},W=w-pad.l-pad.r,H=h-pad.t-pad.b,N=100,samples=[];
+ for(let i=0;i<=N;i++){const z=.05+i/N*9.95,B=field([...t,z]);samples.push({z,b:norm(B),bt:Math.hypot(B[0],B[1])});}
+ const max=Math.max(...samples.map(p=>p.b),.001)*1.12;ctx.clearRect(0,0,w,h);ctx.font="9px Consolas,monospace";ctx.fillStyle="#87a2b2";ctx.textAlign="left";ctx.fillText("mT",1,10);
+ for(let i=0;i<3;i++){const yy=pad.t+H*i/2;ctx.strokeStyle="#253b48";ctx.beginPath();ctx.moveTo(pad.l,yy);ctx.lineTo(w-pad.r,yy);ctx.stroke();ctx.textAlign="right";ctx.fillText(fmt(max*(1-i/2),2),pad.l-4,yy+3);}
+ for(const z of [0,2,5,10]){const x=pad.l+z/10*W;ctx.strokeStyle=z===state.wd?"#83d0d7":"#39515e";ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(x,pad.t);ctx.lineTo(x,pad.t+H);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#96afbe";ctx.textAlign="center";ctx.fillText(z,x,h-5);}
+ for(const [key,color]of [["b","#73d9e2"],["bt","#edba74"]]){ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.beginPath();samples.forEach((p,i)=>{const x=pad.l+p.z/10*W,y=pad.t+H*(1-p[key]/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}
+}
+function requestDraw(){if(renderQueued)return;renderQueued=true;requestAnimationFrame(()=>{renderQueued=false;drawScene();});}
+function drawScene(){
+ if(!derived.current)return;const {ctx,w,h}=fitCanvas($("scene"));ctx.clearRect(0,0,w,h);ctx.fillStyle="#0b141c";ctx.fillRect(0,0,w,h);
+ const conf=configs[state.pose],d=conf.d,t=targetFor(),yaw=camera.yaw,pitch=camera.pitch,cam=[Math.cos(pitch)*Math.cos(yaw),Math.cos(pitch)*Math.sin(yaw),Math.sin(pitch)],right=[-Math.sin(yaw),Math.cos(yaw),0],up=[-Math.sin(pitch)*Math.cos(yaw),-Math.sin(pitch)*Math.sin(yaw),Math.cos(pitch)];
+ const focus=[-t[0]*.25,-t[1]*.25,(state.wd+20.3-d[2])/2-1.3],scale=Math.min(w/Math.max(39,d[0]*2.4,d[1]*2.4),h/Math.max(state.wd+22+d[2]+9,d[0]*1.3,d[1]*1.3))*camera.zoom;
+ const project=p=>{const q=p.map((v,i)=>v-focus[i]);return [w*.49+dot(q,right)*scale,h*.53-dot(q,up)*scale,dot(q,cam)];},world=p=>[p[0]-t[0],p[1]-t[1],p[2]],commands=[];
+ const line=(points,color,width=1,dash=[],alpha=1)=>{if(points.length<2)return;const pp=points.map(project);commands.push({z:pp.reduce((s,p)=>s+p[2],0)/pp.length,draw(){ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();pp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;}});};
+ const face=(points,fill,stroke="#ffffff12")=>{const pp=points.map(project);commands.push({z:pp.reduce((s,p)=>s+p[2],0)/pp.length,draw(){ctx.beginPath();pp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.6;ctx.stroke();}}});};
+ const box=(center,size,colors)=>{const [x,y,z]=center,[a,b,c]=size.map(v=>v/2),v=[[x-a,y-b,z-c],[x+a,y-b,z-c],[x+a,y+b,z-c],[x-a,y+b,z-c],[x-a,y-b,z+c],[x+a,y-b,z+c],[x+a,y+b,z+c],[x-a,y+b,z+c]];[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]].forEach((f,i)=>face(f.map(j=>v[j]),colors[i]||colors[0]));};
+ const ring=(z,r,color,width=1.5)=>{const pts=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;pts.push([Math.cos(a)*r,Math.sin(a)*r,z]);}line(pts,color,width);};
+ const tube=(z0,z1,r0,r1,color,cut=false)=>{const n=40;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1)/n*Math.PI*2,mid=(a+b)/2;if(cut&&Math.cos(mid)*cam[0]+Math.sin(mid)*cam[1]>.25)continue;const shade=.78+.2*(Math.cos(mid-.7)*.5+.5);const fill=`rgb(${color.map(v=>Math.round(v*shade)).join(",")})`;face([[Math.cos(a)*r0,Math.sin(a)*r0,z0],[Math.cos(b)*r0,Math.sin(b)*r0,z0],[Math.cos(b)*r1,Math.sin(b)*r1,z1],[Math.cos(a)*r1,Math.sin(a)*r1,z1]],fill,"#ffffff07");}};
+ // Ground reference lines; distances are in mm.
+ const stageZ=-d[2]-.9;for(let i=-20;i<=20;i+=2){line([[-20,i,stageZ-.35],[20,i,stageZ-.35]],"#1b3543",.5,[],.6);line([[i,-20,stageZ-.35],[i,20,stageZ-.35]],"#1b3543",.5,[],.6);}
+ if(state.slice&&sliceTexture){const z0=.05,z1=18,x0=-13,x1=13,p0=project([x0,0,z1]),p1=project([x1,0,z1]),p2=project([x0,0,z0]);commands.push({z:-16,draw(){ctx.save();ctx.setTransform(ctx.getTransform().multiply(new DOMMatrix([(p1[0]-p0[0])/sliceTexture.width,(p1[1]-p0[1])/sliceTexture.width,(p2[0]-p0[0])/sliceTexture.height,(p2[1]-p0[1])/sliceTexture.height,p0[0],p0[1]])));ctx.globalAlpha=.42;ctx.drawImage(sliceTexture,0,0);ctx.restore();}});line([[x0,0,z0],[x1,0,z0],[x1,0,z1],[x0,0,z1],[x0,0,z0]],"#4a82904d",.7, [3,5]);}
+ if(state.lines&&state.bref>0){for(const l of fieldLines){for(let i=1;i<l.points.length;i+=3){const end=Math.min(i+3,l.points.length-1),B=l.fields[Math.min(i,l.fields.length-1)]*state.bref/referenceFactor;line(l.points.slice(i,end+1).map(world),fieldColor(B,.66),.95);if(i===37&&end<l.points.length-1){const a=project(world(l.points[i])),b=project(world(l.points[end])),v=[b[0]-a[0],b[1]-a[1]],len=Math.hypot(...v);if(len>0)commands.push({z:(a[2]+b[2])/2+.02,draw(){ctx.fillStyle=fieldColor(B,.8);ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(b[0]-v[0]/len*5-v[1]/len*2,b[1]-v[1]/len*5+v[0]/len*2);ctx.lineTo(b[0]-v[0]/len*5+v[1]/len*2,b[1]-v[1]/len*5-v[0]/len*2);ctx.closePath();ctx.fill();}});}}}}
+ box([-t[0],-t[1],stageZ+.1],[Math.max(15,d[0]+5),Math.max(15,d[1]+5),1.1],["#1a2934","#233744","#273d49","#22343f","#1d303e","#2e4652"]);
+ const sampleColors=["#735c3e","#9b7a50","#b28a54","#846a47","#96794f","#c6a16e"];if(state.bref>0){const nFaces=[[2,4],[3,1],[5,0]][conf.axis],p=state.polarity*(conf.sign||1);sampleColors[nFaces[p>0?0:1]]="#ab7764";sampleColors[nFaces[p>0?1:0]]="#667f9b";}
+
+ box([-t[0],-t[1],-d[2]/2],d,sampleColors);
+ // Polepiece and column are geometric context, with an open front for visibility.
+ tube(state.wd,state.wd+3.5,.8,4.1,[113,134,148],state.cutaway);ring(state.wd,.8,"#b0c7d2",1.2);ring(state.wd+.08,1.4,"#7d9ead",1);
+ tube(state.wd+3.5,state.wd+18,4.1,3.5,[73,93,109],state.cutaway);tube(state.wd+18,state.wd+21.2,3.5,1.5,[100,120,133],state.cutaway);
+ for(const [z,r,color]of [[state.wd+3.5,3.2,"#c29c67"],[state.wd+11,2.3,"#c29c67"],[state.wd+17,1.65,"#c29c67"]]){ring(z,r,color,2.4);ring(z+.5,r,color,1.4);}
+ box([0,0,state.wd+6.3],[1.5,1.5,.55],["#365368","#45667e","#365368","#45667e","#45667e","#53778b"]);
+ if(state.beam){line([[0,0,state.wd+21],[0,0,0]],"#73d9e299",1,[4,5]);line([[0,0,state.wd+20.4],[0,0,state.wd]],"#73d9e2",1.3);const ray=derived.current.ray.path;for(let i=1;i<ray.length;i++){const a=ray[i-1],b=ray[i];line([[state.gain*(a[0]-t[0]),state.gain*(a[1]-t[1]),a[2]],[state.gain*(b[0]-t[0]),state.gain*(b[1]-t[1]),b[2]]],"#f1c486",2.1);}}
+ // Magnetization vector, inside the block. Its label is shown after surfaces.
+ const Mcenter=[-t[0],-t[1],-d[2]/2],Mv=[0,0,0];Mv[conf.axis]=state.polarity*(conf.sign||1)*d[conf.axis]*.33;if(state.bref>0)line([add(Mcenter,mul(Mv,-.75)),add(Mcenter,Mv)],"#ffe0a9",2.3);
+ commands.sort((a,b)=>a.z-b.z).forEach(o=>o.draw());
+ // Screen-space labels and true WD dimension, kept distinct from numerical field.
+ const label=(text,p,dx=13,dy=-5,color="#bdd0db")=>{const q=project(p);ctx.font='10px "Segoe UI","Microsoft YaHei",sans-serif';ctx.fillStyle=color;ctx.fillText(text,q[0]+dx,q[1]+dy);};
+ label("电子源",[0,0,state.wd+20],28,-2);label("聚光镜",[0,0,state.wd+11],45,-2);label("扫描线圈",[0,0,state.wd+6.3],40,-1);label("物镜 / 极靴",[1.3,0,state.wd+.3],26,-2);label(`样品 ${d.join(" × ")} mm`,world([d[0]/2,0,-d[2]]),12,16,"#d8b888");
+ const tip=project(add(Mcenter,Mv)),tail=project(Mcenter),v=[tip[0]-tail[0],tip[1]-tail[1]],vl=Math.hypot(...v);if(vl>1&&state.bref>0){ctx.strokeStyle="#ffe0a9";ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(tip[0]-v[0]/vl*6-v[1]/vl*3,tip[1]-v[1]/vl*6+v[0]/vl*3);ctx.lineTo(tip[0],tip[1]);ctx.lineTo(tip[0]-v[0]/vl*6+v[1]/vl*3,tip[1]-v[1]/vl*6-v[0]/vl*3);ctx.stroke();label("M",add(Mcenter,Mv),5,-6,"#ffe1b2");}
+ const P=project([0,0,.02]);ctx.strokeStyle="#b6f2ef";ctx.lineWidth=1.4;ctx.beginPath();ctx.ellipse(P[0],P[1],5,2.5,-yaw,0,Math.PI*2);ctx.stroke();
+ const dimX=Math.max(d[0]/2-t[0]+2.8,5),a=project([dimX,0,0]),b=project([dimX,0,state.wd]);ctx.strokeStyle="#9cd6dd";ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);for(const p of [a,b]){ctx.beginPath();ctx.moveTo(p[0]-5,p[1]);ctx.lineTo(p[0]+5,p[1]);ctx.stroke();}ctx.fillStyle="#ade7e9";ctx.font="11px Consolas,monospace";ctx.fillText(`WD ${state.wd} mm`,(a[0]+b[0])/2+8,(a[1]+b[1])/2+4);
+ // Small orientation triad and an independent metric scale.
+ const anchor=[w-56,h-46],tri=[[[1,0,0],"x","#e7a48b"],[[0,1,0],"y","#a8d3a5"],[[0,0,1],"z","#8dbbde"]];for(const [axis,txt,col]of tri){const x=anchor[0]+dot(axis,right)*25,y=anchor[1]-dot(axis,up)*25;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(...anchor);ctx.lineTo(x,y);ctx.stroke();ctx.fillStyle=col;ctx.font="10px Consolas";ctx.fillText(txt,x+3,y+1);}const bar=5*scale;ctx.strokeStyle="#96adbd";ctx.beginPath();ctx.moveTo(w-40-bar,h-17);ctx.lineTo(w-40,h-17);ctx.stroke();ctx.fillStyle="#96adbd";ctx.fillText("5 mm",w-40-bar,h-22);
+}
+function selectWD(wd){state.wd=Number(wd);updateControls();updateReadouts();drawProfile();requestDraw();}
+document.querySelectorAll("#wdButtons [data-wd]").forEach(b=>b.addEventListener("click",()=>selectWD(b.dataset.wd)));
+$("wdTable").addEventListener("click",e=>{const r=e.target.closest("tr[data-wd]");if(r)selectWD(r.dataset.wd);});$("wdTable").addEventListener("keydown",e=>{const r=e.target.closest("tr[data-wd]");if(r&&(e.key==="Enter"||e.key===" ")){e.preventDefault();selectWD(r.dataset.wd);}});
+$("pose").addEventListener("change",e=>{state.pose=e.target.value;scheduleCalc();});$("flip").addEventListener("click",()=>{state.polarity*=-1;scheduleCalc();});
+function setB(value){value=Number(value);if(!Number.isFinite(value)||value<0||value>100){$("bError").textContent="请输入 0–100 mT；不是材料 Br 或 J。";return false;}$("bError").textContent="";state.bref=value;$("bref").value=value;scheduleCalc();return true;}
+$("bref").addEventListener("change",e=>setB(e.target.value));document.querySelectorAll("[data-b]").forEach(b=>b.addEventListener("click",()=>setB(b.dataset.b)));
+$("energy").addEventListener("change",e=>{state.energy=Number(e.target.value);scheduleCalc();});
+document.querySelectorAll("[data-point]").forEach(b=>b.addEventListener("click",()=>{[state.tx,state.ty]={center:[0,0],edge:[.8,0],corner:[.8,.8]}[b.dataset.point];scheduleCalc();}));
+for(const [id,key]of [["targetX","tx"],["targetY","ty"]])$(id).addEventListener("input",e=>{state[key]=Number(e.target.value);updateControls();scheduleCalc();});
+for(const [id,key]of [["showLines","lines"],["showSlice","slice"],["cutaway","cutaway"],["showBeam","beam"]])$(id).addEventListener("change",e=>{state[key]=e.target.checked;requestDraw();});
+$("gain").addEventListener("change",e=>{state.gain=Number(e.target.value);updateControls();requestDraw();});
+$("surface").addEventListener("pointerdown",e=>{const r=e.currentTarget.getBoundingClientRect(),m=derived.mapRect,x=e.clientX-r.left,y=e.clientY-r.top;if(x<m.x||x>m.x+m.rw||y<m.y||y>m.y+m.rh)return;state.tx=Math.round(clamp(((x-m.x)/m.rw-.5)*2,-.85,.85)*100)/100;state.ty=Math.round(clamp((.5-(y-m.y)/m.rh)*2,-.85,.85)*100)/100;scheduleCalc();});
+let drag=null;$("scene").addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,yaw:camera.yaw,pitch:camera.pitch};e.currentTarget.setPointerCapture(e.pointerId);});$("scene").addEventListener("pointermove",e=>{if(!drag)return;camera.yaw=drag.yaw-(e.clientX-drag.x)*.008;camera.pitch=clamp(drag.pitch+(e.clientY-drag.y)*.006,-.05,1.48);requestDraw();});for(const name of ["pointerup","pointercancel"])$("scene").addEventListener(name,()=>{drag=null;});$("scene").addEventListener("wheel",e=>{e.preventDefault();camera.zoom=clamp(camera.zoom*Math.exp(-e.deltaY*.001),.55,2.5);requestDraw();},{passive:false});
+$("viewIso").addEventListener("click",()=>{camera.yaw=-.80;camera.pitch=.38;requestDraw();});$("viewFront").addEventListener("click",()=>{camera.yaw=-Math.PI/2;camera.pitch=.03;requestDraw();});$("viewTop").addEventListener("click",()=>{camera.yaw=-Math.PI/2;camera.pitch=1.45;requestDraw();});$("resetView").addEventListener("click",()=>{Object.assign(camera,{yaw:-.80,pitch:.38,zoom:1});requestDraw();});
+for(const id of ["researchBtn","methodBtn"])$(id).addEventListener("click",()=>$("research").showModal());$("closeResearch").addEventListener("click",()=>$("research").close());$("research").addEventListener("click",e=>{if(e.target===$("research")){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$("saveData").addEventListener("click",()=>download(new Blob([JSON.stringify({model:"isolated uniformly magnetized cuboid; objective sample-side field approximated as zero; no polepiece material response",units:{geometry:"mm",field:"mT",deflection:"um",astig:"1/m"},calibration:{reference:"flat 10x10 face center, 1 mm above top, thickness magnetization",Bref_mT:state.bref,J_mT:state.bref/referenceFactor},state,results:derived.comparison.map(r=>({wd_mm:r.wd,B_at_50um_mT:r.Bsurface,B_at_entrance_mT:r.Bentrance,uncorrected_shift_um:r.deflection,uncorrected_landing_angle_mrad:r.angle,normal_landing_branch_astig_per_m:r.metric.ok?r.metric.value:null,status:r.ray.ok&&r.metric.ok?"ok":"branch_limit"})),verifiedBy:validation,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"}),"SEM-field-parameters.json"));
+$("saveImage").addEventListener("click",()=>{drawScene();const source=$("scene"),can=document.createElement("canvas");can.width=source.width;can.height=source.height+90;const ctx=can.getContext("2d");ctx.fillStyle="#0b141c";ctx.fillRect(0,0,can.width,can.height);ctx.drawImage(source,0,0);ctx.fillStyle="#d5e4ec";ctx.font='16px "Microsoft YaHei",sans-serif';ctx.fillText(`WD ${state.wd} mm | Bref ${state.bref} mT | ${state.energy} keV | ${configs[state.pose].name} | 偏移显示 ×${state.gain}`,22,source.height+30);ctx.fillStyle="#99b2c2";ctx.font='13px "Microsoft YaHei",sans-serif';ctx.fillText("仅孤立样品漏磁；物镜/极靴为几何示意。电子束偏移为图示倍率，非磁场线。未按实物标定。",22,source.height+59);can.toBlob(blob=>{if(blob)download(blob,"SEM-field-WD"+state.wd+"mm.png");});});
+const validation={axisReferenceFactor:referenceFactor,unitConversion:"1 mT = 10 G = 1000 uT",axialExpected:.2770171904448924,axialAbsoluteError:Math.abs(referenceFactor-.2770171904448924)};
+$("validationText").textContent=`实现校验：基准轴上解析系数 ${referenceFactor.toFixed(10)}，与独立闭式解差 ${validation.axialAbsoluteError.toExponential(1)}。数值收敛与跨语言对照在交付前核验。`;
+window.SEMLab={state,configs,fieldRaw,field,referenceFactor,rho,trace,calculate,astigMetric,recalc,selectWD,setB,getDerived:()=>derived,getPerformance:()=>({lastCalcMs,lineCount:fieldLines.length,segments:fieldLines.reduce((n,l)=>n+l.points.length,0)}),validation};
+new ResizeObserver(()=>{if(surfaceTexture){drawSurface();drawProfile();requestDraw();}}).observe(document.querySelector(".workbench"));
+recalc();
+</script>
+<script>
+/* Profile-aware bridge around the verified visualizer; no external network calls. */
+(()=>{
+ let profile=null,epoch=0,analysisBusy=false;
+ const oldField=field;
+ field=function(p,options=state){const b=oldField(p,options);return b?b.map(x=>x*(configs[options.pose].sign||1)):null;};
+ const post=(type,payload={})=>{if(parent!==window)parent.postMessage({channel:'sem-field-lab',type,...payload},'*');};
+ const cleanRow=r=>({wd_mm:r.wd,B_at_50um_mT:r.Bsurface,B_at_entrance_mT:r.Bentrance,shift_um:r.deflection,angle_mrad:r.angle,astig_per_m:r.metric.ok?r.metric.value:null,ray_ok:r.ray.ok,astig_ok:r.metric.ok});
+ const signature=()=>JSON.stringify({sample:profile?.id,revision:profile?.revision,model:profile?.modelKey,pose:state.pose,energy:state.energy,wd:state.wd,tx:state.tx,ty:state.ty,polarity:state.polarity,J:state.bref/referenceFactor});
+ function snapshot(){return {signature:signature(),modelKey:profile?.modelKey||null,sampleId:profile?.id||null,sampleRevision:profile?.revision||null,state:{pose:state.pose,energy_keV:state.energy,wd_mm:state.wd,tx:state.tx,ty:state.ty,polarity:state.polarity,J_mT:state.bref/referenceFactor},dimensions_mm:configs[state.pose].d.slice(),comparison:derived.comparison.map(cleanRow)};}
+ const emit=()=>{if(profile)post('snapshot',{snapshot:snapshot()});};
+ const oldRecalc=recalc;
+ recalc=function(){oldRecalc();if(profile){$('jValue').textContent=`档案磁极化幅度 J：${fmt(state.bref/referenceFactor)} mT · ${profile.modelLabel}`;$('calcStatus').textContent+=(profile.approximate?' · 外包络近似':'');$('flip').textContent=state.polarity<0?'已反转磁化（试算）':'反转磁化（试算）';}emit();};
+ const oldWD=selectWD;selectWD=function(wd){oldWD(wd);$('flip').textContent=state.polarity<0?'已反转磁化（试算）':'反转磁化（试算）';emit();};
+ function apply(p){
+  if(!p||!Array.isArray(p.dimensions_mm)||p.dimensions_mm.length!==3||p.dimensions_mm.some(x=>!Number.isFinite(x)||x<.1||x>50)||!Number.isFinite(p.J_mT)||p.J_mT<0||![0,1,2].includes(p.axis)||![-1,1].includes(p.sign))throw new Error('样品模型参数不合法。');
+  epoch++;profile=structuredClone(p);const d=p.dimensions_mm,axis=p.axis,sign=p.sign;
+  const sideAxis=[2,1,0][axis],sideSign=sign*(axis===0?-1:1),turnAxis=[1,0,2][axis],turnSign=sign*(axis===1?-1:1);
+  Object.assign(configs,{flatZ:{d:d.slice(),axis,sign,name:'基准摆放',note:`顶面 ${d[0]} × ${d[1]} mm，高 ${d[2]} mm；磁极方向沿用档案。`},sideX:{d:[d[2],d[1],d[0]],axis:sideAxis,sign:sideSign,name:'绕 y 轴侧翻 90°',note:'同一样品刚体侧翻；形状和磁极同步旋转。'},flatX:{d:[d[1],d[0],d[2]],axis:turnAxis,sign:turnSign,name:'绕 z 轴旋转 90°',note:'同一样品绕束轴旋转；磁化方向随样品转动。'}});
+  const poses=$('pose').options;poses[0].textContent='基准摆放（档案姿态）';poses[1].textContent='绕 y 轴侧翻 90°';poses[2].textContent='绕 z 轴旋转 90°';
+  state.bref=p.J_mT*referenceFactor;state.polarity=1;state.pose='flatZ';state.energy=p.energy_keV||10;state.tx=.8;state.ty=0;state.wd=10;
+  $('pose').value=state.pose;$('energy').value=state.energy;$('bref').value=state.bref;geometryKey='';recalc();
+  $('flip').textContent='反转磁化（试算）';
+ }
+ async function analyze(requestId){
+  if(!profile)throw new Error('请先应用样品档案。');if(analysisBusy)throw new Error('已有分析正在运行。');analysisBusy=true;
+  const generation=epoch,initial={...state},basis=snapshot(),records=[];
+  try{
+   for(const pose of ['flatZ','sideX','flatX'])for(const [position,tx,ty]of [['center',0,0],['edge',.8,0],['corner',.8,.8]]){
+    for(const wd of [10,5,2]){const row=calculate({...initial,pose,tx,ty,wd});records.push({pose,poseLabel:configs[pose].name,position,tx,ty,...cleanRow(row)});}
+    post('progress',{requestId,done:records.length,total:27});await new Promise(r=>setTimeout(r,0));if(epoch!==generation)throw new Error('档案已变化，请重新分析。');
+   }
+   if(signature()!==basis.signature)throw new Error('试验条件已变化，请重新分析。');
+   drawScene();const canvas=$('scene');const shot=document.createElement('canvas');const factor=Math.min(1,1050/canvas.width);shot.width=Math.round(canvas.width*factor);shot.height=Math.round(canvas.height*factor);shot.getContext('2d').drawImage(canvas,0,0,shot.width,shot.height);
+   post('analysis',{requestId,basis,records,image:shot.toDataURL('image/webp',.76),modelVersion:'cuboid-lorentz-profile-v1'});
+  }finally{analysisBusy=false;}
+ }
+ window.addEventListener('message',async e=>{
+  if(e.source!==parent||e.data?.channel!=='sem-field-lab')return;const m=e.data;
+  try{
+   if(m.type==='apply')apply(m.profile);
+   else if(m.type==='energy'){if(![5,10,20,30].includes(m.value))throw new Error('能量选项不合法。');state.energy=m.value;$('energy').value=state.energy;recalc();}
+   else if(m.type==='analyze')await analyze(m.requestId);
+   else if(m.type==='references')$('research').showModal();
+   else if(m.type==='snapshot')emit();
+  }catch(error){post('error',{requestId:m.requestId,message:error.message});}
+ });
+ window.SEMWorkbench={apply,snapshot,analyze};window.SEMLab.recalc=recalc;window.SEMLab.selectWD=selectWD;
+ const notifyHeight=()=>post('height',{height:Math.ceil(document.body.getBoundingClientRect().height)+12});new ResizeObserver(notifyHeight).observe(document.body);
+ post('ready');notifyHeight();
+})();
+
+</script>
+</body>
+</html>
